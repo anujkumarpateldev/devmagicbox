@@ -3,13 +3,14 @@ import HomePage from './pages/HomePage'
 import JsonPage from './pages/JsonPage'
 import QrPage from './pages/QrPage'
 import SubnetPage from './pages/SubnetPage'
+import UuidPage from './pages/UuidPage'
 import Toolbar from './components/Toolbar'
 import Editor from './components/Editor'
 import Preview from './components/Preview'
 import SplitPane from './components/SplitPane'
 import { useMarkdown } from './hooks/useMarkdown'
 
-type Page = 'home' | 'editor' | 'json' | 'qr' | 'subnet'
+type Page = 'home' | 'editor' | 'json' | 'qr' | 'subnet' | 'uuid'
 
 export default function App() {
   const [page, setPage] = useState<Page>('home')
@@ -73,6 +74,10 @@ export default function App() {
 
   if (page === 'subnet') {
     return <SubnetPage onHome={() => setPage('home')} />
+  }
+
+  if (page === 'uuid') {
+    return <UuidPage onHome={() => setPage('home')} />
   }
 
   return (

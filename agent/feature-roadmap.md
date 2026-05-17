@@ -37,7 +37,7 @@
 | 12 | **HMAC Generator** | ⬜ Planned | Keyed MAC for testing secure API webhooks |
 | 13 | **Cipher Tools** (AES, RSA, DES) | ⬜ Planned | Encrypt/decrypt text with common symmetric & asymmetric algorithms |
 | 14 | **Password / Secret Generator** | ⬜ Planned | Configurable length, symbols, numbers; API keys & DB passwords |
-| 15 | **UUID / GUID Generator** | ⬜ Planned | Bulk v4 (random) and v1 (time-based) UUIDs for DB seeding |
+| 15 | **UUID / GUID Generator** | ✅ Shipped | v4 / v7 / v1 / Nil; bulk up to 500; case, hyphen, brace format; 5 export formats |
 
 ---
 
@@ -81,9 +81,9 @@
 
 | Status | Count |
 |--------|-------|
-| ✅ Shipped | 4 |
+| ✅ Shipped | 5 |
 | 🚧 In Progress | 0 |
-| ⬜ Planned | 26 |
+| ⬜ Planned | 25 |
 | **Total** | **30** |
 
 ---
