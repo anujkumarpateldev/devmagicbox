@@ -6,13 +6,14 @@ import SubnetPage from './pages/SubnetPage'
 import UuidPage from './pages/UuidPage'
 import JwtPage from './pages/JwtPage'
 import HashPage from './pages/HashPage'
+import CsvPage from './pages/CsvPage'
 import Toolbar from './components/Toolbar'
 import Editor from './components/Editor'
 import Preview from './components/Preview'
 import SplitPane from './components/SplitPane'
 import { useMarkdown } from './hooks/useMarkdown'
 
-type Page = 'home' | 'editor' | 'json' | 'qr' | 'subnet' | 'uuid' | 'jwt' | 'hash'
+type Page = 'home' | 'editor' | 'json' | 'qr' | 'subnet' | 'uuid' | 'jwt' | 'hash' | 'csv'
 
 export default function App() {
   const [page, setPage] = useState<Page>('home')
@@ -88,6 +89,10 @@ export default function App() {
 
   if (page === 'hash') {
     return <HashPage onHome={() => setPage('home')} />
+  }
+
+  if (page === 'csv') {
+    return <CsvPage onHome={() => setPage('home')} />
   }
 
   return (

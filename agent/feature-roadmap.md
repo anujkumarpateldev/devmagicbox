@@ -12,7 +12,7 @@
 | 1 | **JSON Formatter & Validator** | ✅ Shipped | Beautify, minify, live syntax-error detection with line/column, stats panel |
 | 2 | **XML Formatter & Validator** | ⬜ Planned | Format + validate XML; tree-view toggle |
 | 3 | **YAML ↔ JSON Converter** | ⬜ Planned | Bidirectional conversion; DevOps / config focus |
-| 4 | **CSV → JSON / XML Converter** | ⬜ Planned | Tabular data to API-friendly formats |
+| 4 | **CSV → JSON / XML Converter** | ✅ Shipped | RFC 4180 parser; JSON Objects/Arrays/XML output; auto-delimiter detection; file drop; pretty/compact |
 | 5 | **SQL Formatter** | ⬜ Planned | Restructure long SQL queries into readable statements |
 
 ---
@@ -81,9 +81,9 @@
 
 | Status | Count |
 |--------|-------|
-| ✅ Shipped | 7 |
+| ✅ Shipped | 8 |
 | 🚧 In Progress | 0 |
-| ⬜ Planned | 23 |
+| ⬜ Planned | 22 |
 | **Total** | **30** |
 
 ---

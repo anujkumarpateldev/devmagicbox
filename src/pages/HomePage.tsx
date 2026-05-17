@@ -52,7 +52,7 @@ const CATEGORIES: Category[] = [
       { num: 1,  title: 'JSON Formatter',       desc: 'Beautify, minify & validate JSON',           icon: P.code,    shipped: true,  page: 'json'   },
       { num: 2,  title: 'XML Formatter',         desc: 'Format & validate XML with tree view',       icon: P.code,    shipped: false },
       { num: 3,  title: 'YAML ↔ JSON',          desc: 'Bidirectional conversion for configs',       icon: P.arrows,  shipped: false },
-      { num: 4,  title: 'CSV → JSON / XML',      desc: 'Tabular data to API-friendly formats',      icon: P.table,   shipped: false },
+      { num: 4,  title: 'CSV → JSON / XML',      desc: 'Tabular data to API-friendly formats',      icon: P.table,   shipped: true,  page: 'csv'    },
       { num: 5,  title: 'SQL Formatter',         desc: 'Clean up long unreadable SQL queries',      icon: P.db,      shipped: false },
     ],
   },
@@ -167,7 +167,7 @@ export default function HomePage({ onLaunchEditor, onLaunchJson, onNavigate }: P
             <span className="w-3 h-3 rounded-full bg-red-500" />
             <span className="w-3 h-3 rounded-full bg-yellow-400" />
             <span className="w-3 h-3 rounded-full bg-green-500" />
-            <span className="ml-3 text-xs text-white/30 font-mono">no tracking · no ads · 7 live</span>
+            <span className="ml-3 text-xs text-white/30 font-mono">no tracking · no ads · 8 live</span>
           </div>
           <div className="px-7 py-6 font-mono text-sm leading-7" style={{ color: '#a0b4c8' }}>
             <div><CS color="#60a5fa">## </CS><CS color="#60a5fa" bold>Markdown Editor</CS></div>
