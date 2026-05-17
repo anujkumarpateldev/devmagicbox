@@ -70,7 +70,7 @@ const CATEGORIES: Category[] = [
     num: 3, title: 'Cryptography & Hashing', accent: '#f87171', icon: P.key,
     tools: [
       { num: 11, title: 'Hash Generators',       desc: 'MD5, SHA-1, SHA-256, SHA-512 checksums',   icon: P.hash,    shipped: true,  page: 'hash'   },
-      { num: 12, title: 'HMAC Generator',        desc: 'Keyed MAC for testing API webhooks',        icon: P.key,     shipped: false },
+      { num: 12, title: 'HMAC Generator',        desc: 'Keyed MAC for testing API webhooks',        icon: P.key,     shipped: true,  page: 'hmac'   },
       { num: 13, title: 'Cipher Tools',          desc: 'AES, RSA, DES encrypt/decrypt',            icon: P.lock,    shipped: false },
       { num: 14, title: 'Password Generator',    desc: 'Configurable random secrets & API keys',   icon: P.sparkle, shipped: false },
       { num: 15, title: 'UUID / GUID',           desc: 'Bulk v4 / v1 UUIDs for DB seeding',        icon: P.info,    shipped: true,  page: 'uuid'   },
@@ -167,7 +167,7 @@ export default function HomePage({ onLaunchEditor, onLaunchJson, onNavigate }: P
             <span className="w-3 h-3 rounded-full bg-red-500" />
             <span className="w-3 h-3 rounded-full bg-yellow-400" />
             <span className="w-3 h-3 rounded-full bg-green-500" />
-            <span className="ml-3 text-xs text-white/30 font-mono">no tracking · no ads · 8 live</span>
+            <span className="ml-3 text-xs text-white/30 font-mono">no tracking · no ads · 9 live</span>
           </div>
           <div className="px-7 py-6 font-mono text-sm leading-7" style={{ color: '#a0b4c8' }}>
             <div><CS color="#60a5fa">## </CS><CS color="#60a5fa" bold>Markdown Editor</CS></div>
