@@ -1,0 +1,120 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+/* react-split gutter */
+.gutter {
+  background-color: #cbd5e1; /* slate-300 */
+  background-repeat: no-repeat;
+  background-position: 50%;
+  cursor: col-resize;
+  transition: background-color 0.15s;
+}
+.gutter:hover {
+  background-color: #6366f1;
+}
+.dark .gutter {
+  background-color: #1e293b; /* slate-800 */
+}
+.dark .gutter:hover {
+  background-color: #6366f1;
+}
+
+/* ── Inline code (NOT inside pre blocks) ──────────────────
+   prose-code: Tailwind modifier targets ALL code elements,
+   including pre>code, which caused the "box per line" bug.
+   We handle inline code here with a :not(pre code) guard.
+   Chips are one step darker than the slate-50/900 bg so
+   they stay visible on the new tinted preview background. */
+.prose code:not(pre code) {
+  background-color: #e2e8f0; /* slate-200 — visible on slate-50 */
+  color: #1e293b;             /* slate-800 */
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 0.875em;
+  font-weight: 500;
+}
+.dark .prose code:not(pre code) {
+  background-color: #1e293b; /* slate-800 — visible on slate-900 */
+  color: #e2e8f0;             /* slate-200 */
+}
+
+/* ── Code blocks (pre + code) ─────────────────────────── */
+.prose pre {
+  background-color: #0d1117 !important;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 0.625rem !important;
+  padding: 0 !important;
+  margin-top: 1.25rem !important;
+  margin-bottom: 1.25rem !important;
+  overflow: hidden;
+}
+
+/* The code element (or .hljs) inside pre */
+.prose pre code,
+.prose pre .hljs {
+  display: block;
+  background: transparent !important;
+  color: #c9d1d9 !important;
+  padding: 1.125rem 1.375rem !important;
+  font-size: 0.85rem;
+  line-height: 1.75;
+  overflow-x: auto;
+  border-radius: 0 !important;
+}
+
+/* Strip any per-token backgrounds that highlight.js themes add
+   (e.g. hljs-addition / hljs-deletion get rgba backgrounds) */
+.prose pre code span,
+.prose pre .hljs span {
+  background: transparent !important;
+}
+
+/* Print / Save as PDF */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+
+  /* hide split gutter */
+  .gutter {
+    display: none !important;
+  }
+
+  /* flatten the split container */
+  .split {
+    display: block !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+
+  /* preview fills the page */
+  .preview-pane {
+    width: 100% !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+
+  /* let the article content flow naturally */
+  .preview-scroll {
+    overflow: visible !important;
+    height: auto !important;
+    padding: 0 !important;
+    background-color: #f8fafc !important; /* slate-50 matches screen */
+  }
+
+  html, body, #root {
+    height: auto !important;
+    overflow: visible !important;
+  }
+}

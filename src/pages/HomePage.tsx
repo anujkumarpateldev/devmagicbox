@@ -1,0 +1,376 @@
+import { useState, type ReactNode } from 'react'
+import UserMenu from '../components/UserMenu'
+import AuthModal from '../components/AuthModal'
+
+/* ── Types ───────────────────────────────────────────────── */
+
+interface Tool {
+  num: number
+  title: string
+  desc: string
+  icon: string          // SVG path
+  shipped: boolean
+  page?: string         // route key when shipped
+}
+
+interface Category {
+  num: number
+  title: string
+  icon: string          // SVG path
+  accent: string        // CSS color for headers
+  tools: Tool[]
+}
+
+/* ── Tool data ───────────────────────────────────────────── */
+
+const P = {
+  code:     'M14.25 9.75L16.5 12l-2.25 2.25m-4.5 0L7.5 12l2.25-2.25M6 20.25h12A2.25 2.25 0 0020.25 18V6A2.25 2.25 0 0018 3.75H6A2.25 2.25 0 003.75 6v12A2.25 2.25 0 006 20.25z',
+  lock:     'M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z',
+  shield:   'M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z',
+  key:      'M15.75 5.25a3 3 0 013 3m3 0a6 6 0 01-7.029 5.912c-.563-.097-1.159.026-1.563.43L10.5 17.25H8.25v2.25H6v2.25H2.25v-2.818c0-.597.237-1.17.659-1.591l6.499-6.499c.404-.404.527-1 .43-1.563A6 6 0 1121.75 8.25z',
+  hash:     'M5.25 8.25h15m-16.5 7.5h15m-1.8-13.5l-3.9 19.5m-2.1-19.5l-3.9 19.5',
+  link:     'M13.19 8.688a4.5 4.5 0 011.242 7.244l-4.5 4.5a4.5 4.5 0 01-6.364-6.364l1.757-1.757m13.35-.622l1.757-1.757a4.5 4.5 0 00-6.364-6.364l-4.5 4.5a4.5 4.5 0 001.242 7.244',
+  globe:    'M12 21a9.004 9.004 0 008.716-6.747M12 21a9.004 9.004 0 01-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 017.843 4.582M12 3a8.997 8.997 0 00-7.843 4.582m15.686 0A11.953 11.953 0 0112 10.5c-2.998 0-5.74-1.1-7.843-2.918m15.686 0A8.959 8.959 0 0121 12c0 .778-.099 1.533-.284 2.253m0 0A17.919 17.919 0 0112 16.5c-3.162 0-6.133-.815-8.716-2.247m0 0A9.015 9.015 0 013 12c0-1.605.42-3.113 1.157-4.418',
+  clock:    'M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z',
+  calendar: 'M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5',
+  doc:      'M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z',
+  db:       'M20.25 6.375c0 2.278-3.694 4.125-8.25 4.125S3.75 8.653 3.75 6.375m16.5 0c0-2.278-3.694-4.125-8.25-4.125S3.75 4.097 3.75 6.375m16.5 0v11.25c0 2.278-3.694 4.125-8.25 4.125s-8.25-1.847-8.25-4.125V6.375m16.5 0v3.75m-16.5-3.75v3.75m16.5 0v3.75C20.25 16.153 16.556 18 12 18s-8.25-1.847-8.25-4.125v-3.75',
+  search:   'M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z',
+  sparkle:  'M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 00-2.456 2.456z',
+  table:    'M3.375 19.5h17.25m-17.25 0a1.125 1.125 0 01-1.125-1.125M3.375 19.5h1.5C5.496 19.5 6 18.996 6 18.375m-3.75 0V5.625m0 12.75v-1.5c0-.621.504-1.125 1.125-1.125m18.375 2.625V5.625m0 12.75c0 .621-.504 1.125-1.125 1.125m1.125-1.125v-1.5c0-.621-.504-1.125-1.125-1.125m0 3.75h-1.5A1.125 1.125 0 0118 18.375M20.625 4.5H3.375m17.25 0c.621 0 1.125.504 1.125 1.125M20.625 4.5h-1.5C18.504 4.5 18 5.004 18 5.625m3.75 0v1.5c0 .621-.504 1.125-1.125 1.125M3.375 4.5c-.621 0-1.125.504-1.125 1.125M3.375 4.5h1.5C5.496 4.5 6 5.004 6 5.625m-3.75 0v1.5c0 .621.504 1.125 1.125 1.125',
+  arrows:   'M7.5 21L3 16.5m0 0L7.5 12M3 16.5h13.5m0-13.5L21 7.5m0 0L16.5 12M21 7.5H7.5',
+  bars:     'M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25H12',
+  swatch:   'M4.098 19.902a3.75 3.75 0 005.304 0l6.401-6.402M6.75 21A3.75 3.75 0 013 17.25V4.125C3 3.504 3.504 3 4.125 3h5.25c.621 0 1.125.504 1.125 1.125v4.072M6.75 21a3.75 3.75 0 003.75-3.75V8.197M6.75 21h13.125c.621 0 1.125-.504 1.125-1.125v-5.25c0-.621-.504-1.125-1.125-1.125h-4.072M10.5 8.197l2.88-2.88c.438-.439 1.15-.439 1.59 0l3.712 3.713c.44.44.44 1.152 0 1.59l-2.879 2.88',
+  info:     'M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 2.836a.75.75 0 001.063.853l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-3.75h.008v.008H12V8.25z',
+  qr:       'M3.75 4.875c0-.621.504-1.125 1.125-1.125h4.5c.621 0 1.125.504 1.125 1.125v4.5c0 .621-.504 1.125-1.125 1.125h-4.5A1.125 1.125 0 013.75 9.375v-4.5zM3.75 14.625c0-.621.504-1.125 1.125-1.125h4.5c.621 0 1.125.504 1.125 1.125v4.5c0 .621-.504 1.125-1.125 1.125h-4.5a1.125 1.125 0 01-1.125-1.125v-4.5zM13.5 4.875c0-.621.504-1.125 1.125-1.125h4.5c.621 0 1.125.504 1.125 1.125v4.5c0 .621-.504 1.125-1.125 1.125h-4.5A1.125 1.125 0 0113.5 9.375v-4.5z',
+}
+
+const CATEGORIES: Category[] = [
+  {
+    num: 1, title: 'Data Formatting & Validation', accent: '#818cf8', icon: P.code,
+    tools: [
+      { num: 1,  title: 'JSON Formatter',       desc: 'Beautify, minify & validate JSON',           icon: P.code,    shipped: true,  page: 'json'   },
+      { num: 2,  title: 'XML Formatter',         desc: 'Format & validate XML with tree view',       icon: P.code,    shipped: false },
+      { num: 3,  title: 'YAML ↔ JSON',          desc: 'Bidirectional conversion for configs',       icon: P.arrows,  shipped: false },
+      { num: 4,  title: 'CSV → JSON / XML',      desc: 'Tabular data to API-friendly formats',      icon: P.table,   shipped: false },
+      { num: 5,  title: 'SQL Formatter',         desc: 'Clean up long unreadable SQL queries',      icon: P.db,      shipped: false },
+    ],
+  },
+  {
+    num: 2, title: 'Encoders & Decoders', accent: '#fbbf24', icon: P.lock,
+    tools: [
+      { num: 6,  title: 'URL Encoder/Decoder',  desc: '%-encode special URL characters',           icon: P.link,    shipped: false },
+      { num: 7,  title: 'Base64 Encoder',        desc: 'Binary data in text environments',          icon: P.lock,    shipped: false },
+      { num: 8,  title: 'JWT Debugger',          desc: 'Decode header, payload & signature',        icon: P.shield,  shipped: false },
+      { num: 9,  title: 'HTML Entity Encoder',   desc: '< ↔ &lt; for XSS prevention',              icon: P.code,    shipped: false },
+      { num: 10, title: 'Hex/Binary/Decimal',    desc: 'Cross-base number & string conversion',     icon: P.hash,    shipped: false },
+    ],
+  },
+  {
+    num: 3, title: 'Cryptography & Hashing', accent: '#f87171', icon: P.key,
+    tools: [
+      { num: 11, title: 'Hash Generators',       desc: 'MD5, SHA-1, SHA-256, SHA-512 checksums',   icon: P.hash,    shipped: false },
+      { num: 12, title: 'HMAC Generator',        desc: 'Keyed MAC for testing API webhooks',        icon: P.key,     shipped: false },
+      { num: 13, title: 'Cipher Tools',          desc: 'AES, RSA, DES encrypt/decrypt',            icon: P.lock,    shipped: false },
+      { num: 14, title: 'Password Generator',    desc: 'Configurable random secrets & API keys',   icon: P.sparkle, shipped: false },
+      { num: 15, title: 'UUID / GUID',           desc: 'Bulk v4 / v1 UUIDs for DB seeding',        icon: P.info,    shipped: false },
+    ],
+  },
+  {
+    num: 4, title: 'Text & Code Utilities', accent: '#4ade80', icon: P.doc,
+    tools: [
+      { num: 16, title: 'Text Diff Checker',     desc: 'Side-by-side visual diff of text & code',  icon: P.arrows,  shipped: false },
+      { num: 17, title: 'Regex Tester',          desc: 'Real-time match highlighting',             icon: P.search,  shipped: false },
+      { num: 18, title: 'Case Converter',        desc: 'camelCase, snake_case, kebab, PASCAL…',    icon: P.bars,    shipped: false },
+      { num: 19, title: 'Markdown Previewer',    desc: 'Split-screen editor with live render',     icon: P.doc,     shipped: true,  page: 'editor' },
+      { num: 20, title: 'Text Inspector',        desc: 'Count, clean & sort lines of text',        icon: P.bars,    shipped: false },
+    ],
+  },
+  {
+    num: 5, title: 'Web & Network Utilities', accent: '#60a5fa', icon: P.globe,
+    tools: [
+      { num: 21, title: 'User-Agent Parser',     desc: 'OS, browser & device from UA string',      icon: P.info,    shipped: false },
+      { num: 22, title: 'Query String Parser',   desc: 'URL string → readable key-value table',    icon: P.link,    shipped: false },
+      { num: 23, title: 'IP & Subnet Calc',      desc: 'CIDR, broadcast, host range',              icon: P.globe,   shipped: true,  page: 'subnet' },
+      { num: 24, title: 'HTTP Status Codes',     desc: 'Searchable directory of all HTTP codes',   icon: P.info,    shipped: false },
+      { num: 25, title: 'Color Converter',       desc: 'HEX ↔ RGB ↔ HSL ↔ CMYK',                 icon: P.swatch,  shipped: false },
+    ],
+  },
+  {
+    num: 6, title: 'Time & Data Generators', accent: '#c084fc', icon: P.clock,
+    tools: [
+      { num: 26, title: 'Unix Timestamp',        desc: 'Human dates ↔ Epoch seconds/ms',           icon: P.clock,   shipped: false },
+      { num: 27, title: 'Cron Parser',           desc: '*/15 * * * * → "Every 15 minutes"',        icon: P.calendar,shipped: false },
+      { num: 28, title: 'Lorem Ipsum',           desc: 'Placeholder text & structured mock data',  icon: P.doc,     shipped: false },
+      { num: 29, title: 'QR Code Generator',     desc: 'URLs & text → downloadable QR image',      icon: P.qr,      shipped: true,  page: 'qr'     },
+      { num: 30, title: 'URL Parser',            desc: 'Protocol, path, query, hash breakdown',    icon: P.link,    shipped: false },
+    ],
+  },
+]
+
+/* ── Props ───────────────────────────────────────────────── */
+
+interface Props {
+  onLaunchEditor: () => void
+  onLaunchJson: () => void
+  onNavigate?: (page: string) => void
+}
+
+/* ── Main component ──────────────────────────────────────── */
+
+export default function HomePage({ onLaunchEditor, onLaunchJson, onNavigate }: Props) {
+  const [authTab, setAuthTab] = useState<'login' | 'register' | null>(null)
+
+  const navigate = (page: string) => {
+    if (page === 'editor') onLaunchEditor()
+    else if (page === 'json') onLaunchJson()
+    else onNavigate?.(page)
+  }
+
+  const shippedTotal = CATEGORIES.flatMap(c => c.tools).filter(t => t.shipped).length
+
+  return (
+    <div className="min-h-screen" style={{ background: 'linear-gradient(160deg, #1a2535 0%, #1e2d42 60%, #1a2535 100%)' }}>
+      {/* Sticky navbar */}
+      <nav className="sticky top-0 z-20 flex items-center px-10 py-4 border-b border-white/10"
+        style={{ background: 'rgba(26,37,53,0.88)', backdropFilter: 'blur(12px)' }}>
+        <div className="flex items-center gap-3 mr-14">
+          <GearIcon />
+          <div className="leading-tight">
+            <div className="text-[10px] tracking-[0.2em] text-white/60 font-medium">DEV</div>
+            <div className="text-sm tracking-[0.15em] text-white font-bold">Magic Box</div>
+          </div>
+        </div>
+        <div className="flex items-center gap-8 text-sm">
+          <a href="#hero" className="text-white font-semibold cursor-pointer">Home</a>
+          <a href="#tools" className="text-white/50 hover:text-white/80 cursor-pointer transition-colors">Tools</a>
+          <span className="text-white/50 hover:text-white/80 cursor-pointer transition-colors">API</span>
+          <span className="text-white/50 hover:text-white/80 cursor-pointer transition-colors">Settings</span>
+        </div>
+        <div className="flex-1" />
+        <span className="hidden md:flex items-center gap-1.5 mr-6 text-xs text-white/40">
+          <span className="w-2 h-2 rounded-full bg-emerald-400" />
+          {shippedTotal} tools live
+        </span>
+        <UserMenu dark onOpenAuth={(tab) => setAuthTab(tab ?? 'login')} />
+      </nav>
+
+      {authTab && <AuthModal defaultTab={authTab} onClose={() => setAuthTab(null)} />}
+
+      {/* ── Hero ──────────────────────────────────────────── */}
+      <section id="hero" className="flex items-center justify-center gap-10 px-12 py-16 min-h-[calc(100vh-64px)]">
+        {/* Code window mock */}
+        <div className="rounded-2xl overflow-hidden flex-shrink-0 shadow-2xl hidden lg:block"
+          style={{ width: 460, background: '#1f2d3e', border: '1px solid rgba(255,255,255,0.08)' }}>
+          <div className="flex items-center gap-2 px-4 py-3"
+            style={{ background: '#263445', borderBottom: '1px solid rgba(255,255,255,0.07)' }}>
+            <span className="w-3 h-3 rounded-full bg-red-500" />
+            <span className="w-3 h-3 rounded-full bg-yellow-400" />
+            <span className="w-3 h-3 rounded-full bg-green-500" />
+            <span className="ml-3 text-xs text-white/30 font-mono">no tracking · no ads · 4 live</span>
+          </div>
+          <div className="px-7 py-6 font-mono text-sm leading-7" style={{ color: '#a0b4c8' }}>
+            <div><CS color="#60a5fa">## </CS><CS color="#60a5fa" bold>Markdown Editor</CS></div>
+            <div className="mt-4"><CS color="#67e8f9">- Edit .md files</CS></div>
+            <div className="ml-2"><CS color="#94a3b8">{'['}</CS><CS color="#67e8f9">Markdown Guide</CS><CS color="#94a3b8">{']('}</CS><CS color="#f59e0b" underline>link</CS><CS color="#94a3b8">{')'}</CS></div>
+            <div className="mt-4"><CS color="#e2e8f0">{'{'}</CS></div>
+            <div className="ml-4"><CS color="#60a5fa">"user"</CS><CS color="#94a3b8">: </CS><CS color="#f97316">"dev"</CS><CS color="#94a3b8">,</CS></div>
+            <div className="ml-4"><CS color="#60a5fa">"active"</CS><CS color="#94a3b8">: </CS><CS color="#60a5fa">true</CS><CS color="#94a3b8">,</CS></div>
+            <div className="ml-4"><CS color="#60a5fa">"roles"</CS><CS color="#94a3b8">{': ['}</CS><CS color="#f97316">"editor"</CS><CS color="#94a3b8">, </CS><CS color="#f97316">"validator"</CS><CS color="#94a3b8">{']'}</CS></div>
+            <div><CS color="#e2e8f0">{'}'}</CS></div>
+            <div className="mt-4"><CS color="#34d399">{'ey...jwk"'}</CS><CS color="#94a3b8">{': {...}'}</CS></div>
+          </div>
+        </div>
+
+        {/* Hero cards — one per category */}
+        <div className="flex flex-col gap-4 max-w-[480px] w-full">
+          <div className="mb-2">
+            <p className="text-xs font-semibold tracking-widest text-indigo-400/80 uppercase mb-3">DEV Magic Box</p>
+            <h1 className="text-3xl font-bold text-white leading-tight">
+              The developer tools you trust,<br />
+              <span style={{ color: '#818cf8' }}>without the ad tracker</span> trust issues.
+            </h1>
+            <p className="text-white/55 text-sm mt-3 leading-relaxed">
+              Stop pasting sensitive data into sketchy websites. 30+ essential developer utilities—JSON formatters, JWT decoders, regex testers, crypto hashers—in a single blazing-fast workspace. No context-switching, no ad clutter, <span className="text-white/80 font-medium">absolutely no data tracking.</span>
+            </p>
+          </div>
+          <div className="grid grid-cols-2 gap-3">
+            {CATEGORIES.map(cat => {
+              const live = cat.tools.filter(t => t.shipped).length
+              const firstShipped = cat.tools.find(t => t.shipped)
+              return (
+                <HeroCard
+                  key={cat.num}
+                  icon={cat.icon}
+                  accent={cat.accent}
+                  title={cat.title}
+                  live={live}
+                  total={cat.tools.length}
+                  onClick={firstShipped ? () => navigate(firstShipped.page!) : undefined}
+                />
+              )
+            })}
+          </div>
+          <a href="#tools"
+            className="flex items-center justify-center gap-2 text-sm text-white/40 hover:text-white/70 transition-colors mt-2 cursor-pointer">
+            See all 30 tools
+            <svg className="w-4 h-4 animate-bounce" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2}>
+              <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </a>
+        </div>
+      </section>
+
+      {/* ── Full catalog ──────────────────────────────────── */}
+      <section id="tools" className="max-w-7xl mx-auto px-8 pb-20">
+        {/* Divider */}
+        <div className="flex items-center gap-4 mb-12">
+          <div className="flex-1 h-px bg-white/10" />
+          <span className="text-xs font-semibold tracking-[0.2em] text-white/35 uppercase">All Tools</span>
+          <div className="flex-1 h-px bg-white/10" />
+        </div>
+
+        {CATEGORIES.map(cat => (
+          <CategorySection key={cat.num} category={cat} onNavigate={navigate} />
+        ))}
+      </section>
+
+      {/* Footer */}
+      <footer className="text-center py-8 border-t border-white/8 text-white/25 text-xs">
+        DEV Magic Box &nbsp;·&nbsp; {shippedTotal} of 30 tools live &nbsp;·&nbsp; 2026
+      </footer>
+    </div>
+  )
+}
+
+/* ── Hero card (per category) ────────────────────────────── */
+
+function HeroCard({ icon, accent, title, live, total, onClick }: {
+  icon: string; accent: string; title: string
+  live: number; total: number; onClick?: () => void
+}) {
+  return (
+    <div
+      onClick={onClick}
+      className={`rounded-xl p-4 transition-all duration-200 ${onClick ? 'cursor-pointer hover:scale-[1.03]' : 'cursor-default'}`}
+      style={{ background: '#243044', border: '1px solid rgba(255,255,255,0.08)' }}
+    >
+      <SI path={icon} size={22} style={{ color: accent }} />
+      <div className="text-white font-semibold text-sm mt-2 leading-tight">{title}</div>
+      <div className="flex items-center gap-1.5 mt-2">
+        {live > 0
+          ? <span className="text-[11px] font-semibold px-1.5 py-0.5 rounded" style={{ background: 'rgba(74,222,128,0.15)', color: '#4ade80' }}>{live} Live</span>
+          : <span className="text-[11px] text-white/30">Coming soon</span>
+        }
+        <span className="text-[11px] text-white/30">/ {total}</span>
+      </div>
+    </div>
+  )
+}
+
+/* ── Category section ────────────────────────────────────── */
+
+function CategorySection({ category, onNavigate }: { category: Category; onNavigate: (page: string) => void }) {
+  const live = category.tools.filter(t => t.shipped).length
+  return (
+    <div className="mb-14">
+      {/* Section header */}
+      <div className="flex items-center gap-3 mb-5">
+        <div className="flex items-center justify-center w-8 h-8 rounded-lg shrink-0"
+          style={{ background: `${category.accent}20`, border: `1px solid ${category.accent}35` }}>
+          <SI path={category.icon} size={16} style={{ color: category.accent }} />
+        </div>
+        <h2 className="text-base font-bold text-white">{category.num}. {category.title}</h2>
+        {live > 0 && (
+          <span className="text-xs font-semibold px-2 py-0.5 rounded-full"
+            style={{ background: 'rgba(74,222,128,0.12)', color: '#4ade80', border: '1px solid rgba(74,222,128,0.25)' }}>
+            {live} live
+          </span>
+        )}
+        <div className="flex-1 h-px bg-white/8 ml-1" />
+      </div>
+
+      {/* Tool cards grid */}
+      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3">
+        {category.tools.map(tool => (
+          <CompactCard key={tool.num} tool={tool} accent={category.accent} onNavigate={onNavigate} />
+        ))}
+      </div>
+    </div>
+  )
+}
+
+/* ── Compact tool card ───────────────────────────────────── */
+
+function CompactCard({ tool, accent, onNavigate }: {
+  tool: Tool; accent: string; onNavigate: (page: string) => void
+}) {
+  const clickable = tool.shipped && !!tool.page
+  return (
+    <div
+      onClick={clickable ? () => onNavigate(tool.page!) : undefined}
+      title={!clickable ? 'Coming soon' : undefined}
+      className={`rounded-xl p-4 flex flex-col gap-2 transition-all duration-200 ${
+        clickable
+          ? 'cursor-pointer hover:scale-[1.04] hover:shadow-lg'
+          : 'opacity-50 cursor-not-allowed'
+      }`}
+      style={{
+        background: '#243044',
+        border: `1px solid ${clickable ? `${accent}30` : 'rgba(255,255,255,0.06)'}`,
+        boxShadow: clickable ? `0 0 0 0 ${accent}` : undefined,
+      }}
+      onMouseEnter={e => { if (clickable) (e.currentTarget as HTMLElement).style.boxShadow = `0 4px 20px ${accent}25` }}
+      onMouseLeave={e => { if (clickable) (e.currentTarget as HTMLElement).style.boxShadow = 'none' }}
+    >
+      {/* Top row: icon + number + badge */}
+      <div className="flex items-start justify-between gap-1">
+        <SI path={tool.icon} size={18} style={{ color: clickable ? accent : 'rgba(255,255,255,0.4)' }} />
+        <div className="flex items-center gap-1 ml-auto">
+          <span className="text-[10px] font-mono text-white/25">#{tool.num}</span>
+          {tool.shipped
+            ? <span className="text-[10px] font-bold px-1.5 py-0.5 rounded" style={{ background: 'rgba(74,222,128,0.18)', color: '#4ade80' }}>Live</span>
+            : <span className="text-[10px] font-medium px-1.5 py-0.5 rounded" style={{ background: 'rgba(255,255,255,0.07)', color: 'rgba(255,255,255,0.3)' }}>Soon</span>
+          }
+        </div>
+      </div>
+      {/* Title */}
+      <div className="text-white text-[13px] font-semibold leading-tight">{tool.title}</div>
+      {/* Description */}
+      <div className="text-[11px] leading-snug" style={{ color: 'rgba(255,255,255,0.38)' }}>{tool.desc}</div>
+    </div>
+  )
+}
+
+/* ── Shared helpers ──────────────────────────────────────── */
+
+/** Inline SVG icon from a heroicons path string */
+function SI({ path, size = 20, style }: { path: string; size?: number; style?: React.CSSProperties }) {
+  return (
+    <svg width={size} height={size} fill="none" stroke="currentColor" viewBox="0 0 24 24"
+      strokeWidth={1.6} strokeLinecap="round" strokeLinejoin="round" style={style}>
+      <path d={path} />
+    </svg>
+  )
+}
+
+/** Coloured code span for the hero window mock */
+function CS({ children, color, bold, underline }: { children: ReactNode; color: string; bold?: boolean; underline?: boolean }) {
+  return <span style={{ color, fontWeight: bold ? 700 : 400, textDecoration: underline ? 'underline' : undefined }}>{children}</span>
+}
+
+/* ── Logo icon ───────────────────────────────────────────── */
+
+function GearIcon() {
+  return (
+    <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
+      <circle cx="18" cy="18" r="17" stroke="white" strokeWidth="1.5" strokeOpacity="0.6" />
+      <path d="M18 11a7 7 0 100 14A7 7 0 0018 11zm0 2a5 5 0 110 10A5 5 0 0118 13z" fill="white" fillOpacity="0.8" />
+      <circle cx="18" cy="18" r="2.5" fill="white" />
+      {[0, 45, 90, 135, 180, 225, 270, 315].map((deg, i) => (
+        <rect key={i} x="17.25" y="4" width="1.5" height="4" rx="0.75" fill="white" fillOpacity="0.7"
+          transform={`rotate(${deg} 18 18)`} />
+      ))}
+    </svg>
+  )
+}
