@@ -4,13 +4,15 @@ import JsonPage from './pages/JsonPage'
 import QrPage from './pages/QrPage'
 import SubnetPage from './pages/SubnetPage'
 import UuidPage from './pages/UuidPage'
+import JwtPage from './pages/JwtPage'
+import HashPage from './pages/HashPage'
 import Toolbar from './components/Toolbar'
 import Editor from './components/Editor'
 import Preview from './components/Preview'
 import SplitPane from './components/SplitPane'
 import { useMarkdown } from './hooks/useMarkdown'
 
-type Page = 'home' | 'editor' | 'json' | 'qr' | 'subnet' | 'uuid'
+type Page = 'home' | 'editor' | 'json' | 'qr' | 'subnet' | 'uuid' | 'jwt' | 'hash'
 
 export default function App() {
   const [page, setPage] = useState<Page>('home')
@@ -78,6 +80,14 @@ export default function App() {
 
   if (page === 'uuid') {
     return <UuidPage onHome={() => setPage('home')} />
+  }
+
+  if (page === 'jwt') {
+    return <JwtPage onHome={() => setPage('home')} />
+  }
+
+  if (page === 'hash') {
+    return <HashPage onHome={() => setPage('home')} />
   }
 
   return (

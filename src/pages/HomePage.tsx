@@ -61,7 +61,7 @@ const CATEGORIES: Category[] = [
     tools: [
       { num: 6,  title: 'URL Encoder/Decoder',  desc: '%-encode special URL characters',           icon: P.link,    shipped: false },
       { num: 7,  title: 'Base64 Encoder',        desc: 'Binary data in text environments',          icon: P.lock,    shipped: false },
-      { num: 8,  title: 'JWT Debugger',          desc: 'Decode header, payload & signature',        icon: P.shield,  shipped: false },
+      { num: 8,  title: 'JWT Debugger',          desc: 'Decode header, payload & signature',        icon: P.shield,  shipped: true,  page: 'jwt'    },
       { num: 9,  title: 'HTML Entity Encoder',   desc: '< ↔ &lt; for XSS prevention',              icon: P.code,    shipped: false },
       { num: 10, title: 'Hex/Binary/Decimal',    desc: 'Cross-base number & string conversion',     icon: P.hash,    shipped: false },
     ],
@@ -69,7 +69,7 @@ const CATEGORIES: Category[] = [
   {
     num: 3, title: 'Cryptography & Hashing', accent: '#f87171', icon: P.key,
     tools: [
-      { num: 11, title: 'Hash Generators',       desc: 'MD5, SHA-1, SHA-256, SHA-512 checksums',   icon: P.hash,    shipped: false },
+      { num: 11, title: 'Hash Generators',       desc: 'MD5, SHA-1, SHA-256, SHA-512 checksums',   icon: P.hash,    shipped: true,  page: 'hash'   },
       { num: 12, title: 'HMAC Generator',        desc: 'Keyed MAC for testing API webhooks',        icon: P.key,     shipped: false },
       { num: 13, title: 'Cipher Tools',          desc: 'AES, RSA, DES encrypt/decrypt',            icon: P.lock,    shipped: false },
       { num: 14, title: 'Password Generator',    desc: 'Configurable random secrets & API keys',   icon: P.sparkle, shipped: false },
@@ -167,7 +167,7 @@ export default function HomePage({ onLaunchEditor, onLaunchJson, onNavigate }: P
             <span className="w-3 h-3 rounded-full bg-red-500" />
             <span className="w-3 h-3 rounded-full bg-yellow-400" />
             <span className="w-3 h-3 rounded-full bg-green-500" />
-            <span className="ml-3 text-xs text-white/30 font-mono">no tracking · no ads · 5 live</span>
+            <span className="ml-3 text-xs text-white/30 font-mono">no tracking · no ads · 7 live</span>
           </div>
           <div className="px-7 py-6 font-mono text-sm leading-7" style={{ color: '#a0b4c8' }}>
             <div><CS color="#60a5fa">## </CS><CS color="#60a5fa" bold>Markdown Editor</CS></div>

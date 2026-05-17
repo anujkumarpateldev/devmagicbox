@@ -23,7 +23,7 @@
 |---|---------|--------|-------|
 | 6 | **URL Encoder / Decoder** | ⬜ Planned | %-encode special characters; debug query params |
 | 7 | **Base64 Encoder / Decoder** | ⬜ Planned | Binary-in-text, CSS image embeds, auth headers |
-| 8 | **JWT Debugger** | ⬜ Planned | Decode header, payload, signature; inspect claims & expiry |
+| 8 | **JWT Debugger** | ✅ Shipped | Decode header, payload, signature; inspect claims & expiry; HMAC/RSA/ECDSA verification |
 | 9 | **HTML Entity Encoder / Decoder** | ⬜ Planned | `<` ↔ `&lt;`; XSS prevention helper |
 | 10 | **Hex / Binary / Decimal Converter** | ⬜ Planned | Cross-base number & string conversion |
 
@@ -33,7 +33,7 @@
 
 | # | Feature | Status | Notes |
 |---|---------|--------|-------|
-| 11 | **Hash Generators** (MD5, SHA-1, SHA-256, SHA-512) | ⬜ Planned | Checksum generation for file integrity & password mocking |
+| 11 | **Hash Generators** (MD5, SHA-1, SHA-256, SHA-512) | ✅ Shipped | MD5 (pure JS), SHA-1/256/384/512 via SubtleCrypto; text & file input; uppercase toggle |
 | 12 | **HMAC Generator** | ⬜ Planned | Keyed MAC for testing secure API webhooks |
 | 13 | **Cipher Tools** (AES, RSA, DES) | ⬜ Planned | Encrypt/decrypt text with common symmetric & asymmetric algorithms |
 | 14 | **Password / Secret Generator** | ⬜ Planned | Configurable length, symbols, numbers; API keys & DB passwords |
@@ -81,9 +81,9 @@
 
 | Status | Count |
 |--------|-------|
-| ✅ Shipped | 5 |
+| ✅ Shipped | 7 |
 | 🚧 In Progress | 0 |
-| ⬜ Planned | 25 |
+| ⬜ Planned | 23 |
 | **Total** | **30** |
 
 ---
