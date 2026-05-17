@@ -71,7 +71,7 @@ const CATEGORIES: Category[] = [
     tools: [
       { num: 11, title: 'Hash Generators',       desc: 'MD5, SHA-1, SHA-256, SHA-512 checksums',   icon: P.hash,    shipped: true,  page: 'hash'   },
       { num: 12, title: 'HMAC Generator',        desc: 'Keyed MAC for testing API webhooks',        icon: P.key,     shipped: true,  page: 'hmac'   },
-      { num: 13, title: 'Cipher Tools',          desc: 'AES, RSA, DES encrypt/decrypt',            icon: P.lock,    shipped: false },
+      { num: 13, title: 'Cipher Tools',          desc: 'AES, RSA, DES encrypt/decrypt',            icon: P.lock,    shipped: true,  page: 'cipher' },
       { num: 14, title: 'Password Generator',    desc: 'Configurable random secrets & API keys',   icon: P.sparkle, shipped: false },
       { num: 15, title: 'UUID / GUID',           desc: 'Bulk v4 / v1 UUIDs for DB seeding',        icon: P.info,    shipped: true,  page: 'uuid'   },
     ],
@@ -135,7 +135,7 @@ export default function HomePage({ onLaunchEditor, onLaunchJson, onNavigate }: P
       <nav className="sticky top-0 z-20 flex items-center px-10 py-4 border-b border-white/10"
         style={{ background: 'rgba(26,37,53,0.88)', backdropFilter: 'blur(12px)' }}>
         <div className="flex items-center gap-3 mr-14">
-          <GearIcon />
+          <img src="/logo.png" alt="DEV Magic Box" className="w-9 h-9 rounded-lg object-cover" />
           <div className="leading-tight">
             <div className="text-[10px] tracking-[0.2em] text-white/60 font-medium">DEV</div>
             <div className="text-sm tracking-[0.15em] text-white font-bold">Magic Box</div>
@@ -167,7 +167,7 @@ export default function HomePage({ onLaunchEditor, onLaunchJson, onNavigate }: P
             <span className="w-3 h-3 rounded-full bg-red-500" />
             <span className="w-3 h-3 rounded-full bg-yellow-400" />
             <span className="w-3 h-3 rounded-full bg-green-500" />
-            <span className="ml-3 text-xs text-white/30 font-mono">no tracking · no ads · 9 live</span>
+            <span className="ml-3 text-xs text-white/30 font-mono">no tracking · no ads · 10 live</span>
           </div>
           <div className="px-7 py-6 font-mono text-sm leading-7" style={{ color: '#a0b4c8' }}>
             <div><CS color="#60a5fa">## </CS><CS color="#60a5fa" bold>Markdown Editor</CS></div>
@@ -359,18 +359,3 @@ function CS({ children, color, bold, underline }: { children: ReactNode; color: 
   return <span style={{ color, fontWeight: bold ? 700 : 400, textDecoration: underline ? 'underline' : undefined }}>{children}</span>
 }
 
-/* ── Logo icon ───────────────────────────────────────────── */
-
-function GearIcon() {
-  return (
-    <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
-      <circle cx="18" cy="18" r="17" stroke="white" strokeWidth="1.5" strokeOpacity="0.6" />
-      <path d="M18 11a7 7 0 100 14A7 7 0 0018 11zm0 2a5 5 0 110 10A5 5 0 0118 13z" fill="white" fillOpacity="0.8" />
-      <circle cx="18" cy="18" r="2.5" fill="white" />
-      {[0, 45, 90, 135, 180, 225, 270, 315].map((deg, i) => (
-        <rect key={i} x="17.25" y="4" width="1.5" height="4" rx="0.75" fill="white" fillOpacity="0.7"
-          transform={`rotate(${deg} 18 18)`} />
-      ))}
-    </svg>
-  )
-}

@@ -35,7 +35,7 @@
 |---|---------|--------|-------|
 | 11 | **Hash Generators** (MD5, SHA-1, SHA-256, SHA-512) | ✅ Shipped | MD5 (pure JS), SHA-1/256/384/512 via SubtleCrypto; text & file input; uppercase toggle |
 | 12 | **HMAC Generator** | ✅ Shipped | HMAC-MD5/SHA1/SHA256/SHA384/SHA512; text & file input; hex/HEX/base64/base64url output; key as text/hex/base64 |
-| 13 | **Cipher Tools** (AES, RSA, DES) | ⬜ Planned | Encrypt/decrypt text with common symmetric & asymmetric algorithms |
+| 13 | **Cipher Tools** (AES, RSA, DES) | ✅ Shipped | AES-GCM, AES-CBC (SubtleCrypto); RSA-OAEP with key pair generation; 3DES-CBC pure JS; IV embedded in output |
 | 14 | **Password / Secret Generator** | ⬜ Planned | Configurable length, symbols, numbers; API keys & DB passwords |
 | 15 | **UUID / GUID Generator** | ✅ Shipped | v4 / v7 / v1 / Nil; bulk up to 500; case, hyphen, brace format; 5 export formats |
 
@@ -81,9 +81,9 @@
 
 | Status | Count |
 |--------|-------|
-| ✅ Shipped | 9 |
+| ✅ Shipped | 10 |
 | 🚧 In Progress | 0 |
-| ⬜ Planned | 21 |
+| ⬜ Planned | 20 |
 | **Total** | **30** |
 
 ---
