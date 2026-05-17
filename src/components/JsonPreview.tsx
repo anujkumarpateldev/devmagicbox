@@ -11,7 +11,7 @@ interface Props {
   isValid: boolean
   stats: JsonStats | null
   raw: string
-  scrollRef?: RefObject<HTMLDivElement | null>
+  scrollRef?: RefObject<HTMLDivElement>
   onScroll?: React.UIEventHandler<HTMLDivElement>
 }
 

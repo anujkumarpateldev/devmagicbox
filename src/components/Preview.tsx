@@ -6,7 +6,7 @@ import 'highlight.js/styles/github-dark.css'
 
 interface Props {
   content: string
-  scrollRef?: RefObject<HTMLDivElement | null>
+  scrollRef?: RefObject<HTMLDivElement>
   onScroll?: React.UIEventHandler<HTMLDivElement>
 }
 

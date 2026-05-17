@@ -15,7 +15,7 @@ export default function JsonPage({ onHome }: Props) {
 
   // Scroll sync (same pattern as MD editor)
   const editorScrollDOM = useRef<HTMLElement | null>(null)
-  const previewScrollEl = useRef<HTMLDivElement | null>(null)
+  const previewScrollEl = useRef<HTMLDivElement>(null)
   const isSyncing = useRef(false)
 
   const handleEditorViewCreated = useCallback((scrollDOM: HTMLElement) => {

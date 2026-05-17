@@ -17,7 +17,7 @@ export default function App() {
   const { markdown, filename, wordCount, charCount, setMarkdown, loadFile, downloadFile } = useMarkdown()
 
   const editorScrollDOM = useRef<HTMLElement | null>(null)
-  const previewScrollEl = useRef<HTMLDivElement | null>(null)
+  const previewScrollEl = useRef<HTMLDivElement>(null)
   const isSyncing = useRef(false)
 
   const handleEditorViewCreated = useCallback((scrollDOM: HTMLElement) => {
