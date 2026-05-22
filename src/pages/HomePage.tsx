@@ -1,6 +1,24 @@
-import { useState, type ReactNode } from 'react'
+import { useState, useRef, useEffect, useMemo } from 'react'
 import UserMenu from '../components/UserMenu'
 import AuthModal from '../components/AuthModal'
+
+/* ── useInView ───────────────────────────────────────────── */
+
+function useInView(threshold = 0.08): [React.RefObject<HTMLDivElement>, boolean] {
+  const ref = useRef<HTMLDivElement>(null)
+  const [visible, setVisible] = useState(false)
+  useEffect(() => {
+    const el = ref.current
+    if (!el) return
+    const obs = new IntersectionObserver(
+      ([entry]) => { if (entry.isIntersecting) { setVisible(true); obs.disconnect() } },
+      { threshold }
+    )
+    obs.observe(el)
+    return () => obs.disconnect()
+  }, [threshold])
+  return [ref, visible]
+}
 
 /* ── Types ───────────────────────────────────────────────── */
 
@@ -131,7 +149,13 @@ export default function HomePage({ onLaunchEditor, onLaunchJson, onNavigate }: P
   const shippedTotal = CATEGORIES.flatMap(c => c.tools).filter(t => t.shipped).length
 
   return (
-    <div className="min-h-screen" style={{ background: 'linear-gradient(160deg, #1a2535 0%, #1e2d42 60%, #1a2535 100%)' }}>
+    <div className="min-h-screen relative" style={{ background: 'linear-gradient(160deg, #1a2535 0%, #1e2d42 60%, #1a2535 100%)' }}>
+      {/* Background glows — give glass cards something to refract */}
+      <div aria-hidden className="pointer-events-none fixed inset-0 overflow-hidden">
+        <div style={{ position: 'absolute', width: 700, height: 700, borderRadius: '50%', top: -200, left: -150, background: 'radial-gradient(circle, rgba(99,102,241,0.13) 0%, transparent 70%)', filter: 'blur(20px)' }} />
+        <div style={{ position: 'absolute', width: 600, height: 600, borderRadius: '50%', top: 100, right: -100, background: 'radial-gradient(circle, rgba(59,130,246,0.1) 0%, transparent 70%)', filter: 'blur(20px)' }} />
+        <div style={{ position: 'absolute', width: 500, height: 500, borderRadius: '50%', bottom: 0, left: '30%', background: 'radial-gradient(circle, rgba(139,92,246,0.08) 0%, transparent 70%)', filter: 'blur(20px)' }} />
+      </div>
       {/* Sticky navbar */}
       <nav className="sticky top-0 z-20 border-b border-white/10"
         style={{ background: 'rgba(26,37,53,0.88)', backdropFilter: 'blur(12px)' }}>
@@ -188,28 +212,8 @@ export default function HomePage({ onLaunchEditor, onLaunchJson, onNavigate }: P
 
       {/* ── Hero ──────────────────────────────────────────── */}
       <section id="hero" className="flex flex-col lg:flex-row items-center justify-center gap-8 lg:gap-10 px-4 sm:px-8 lg:px-12 py-10 lg:py-16 min-h-[calc(100vh-64px)]">
-        {/* Code window mock */}
-        <div className="rounded-2xl overflow-hidden flex-shrink-0 shadow-2xl hidden lg:block"
-          style={{ width: 460, background: '#1f2d3e', border: '1px solid rgba(255,255,255,0.08)' }}>
-          <div className="flex items-center gap-2 px-4 py-3"
-            style={{ background: '#263445', borderBottom: '1px solid rgba(255,255,255,0.07)' }}>
-            <span className="w-3 h-3 rounded-full bg-red-500" />
-            <span className="w-3 h-3 rounded-full bg-yellow-400" />
-            <span className="w-3 h-3 rounded-full bg-green-500" />
-            <span className="ml-3 text-xs text-white/30 font-mono">no tracking · no ads · 10 live</span>
-          </div>
-          <div className="px-7 py-6 font-mono text-sm leading-7" style={{ color: '#a0b4c8' }}>
-            <div><CS color="#60a5fa">## </CS><CS color="#60a5fa" bold>Markdown Editor</CS></div>
-            <div className="mt-4"><CS color="#67e8f9">- Edit .md files</CS></div>
-            <div className="ml-2"><CS color="#94a3b8">{'['}</CS><CS color="#67e8f9">Markdown Guide</CS><CS color="#94a3b8">{']('}</CS><CS color="#f59e0b" underline>link</CS><CS color="#94a3b8">{')'}</CS></div>
-            <div className="mt-4"><CS color="#e2e8f0">{'{'}</CS></div>
-            <div className="ml-4"><CS color="#60a5fa">"user"</CS><CS color="#94a3b8">: </CS><CS color="#f97316">"dev"</CS><CS color="#94a3b8">,</CS></div>
-            <div className="ml-4"><CS color="#60a5fa">"active"</CS><CS color="#94a3b8">: </CS><CS color="#60a5fa">true</CS><CS color="#94a3b8">,</CS></div>
-            <div className="ml-4"><CS color="#60a5fa">"roles"</CS><CS color="#94a3b8">{': ['}</CS><CS color="#f97316">"editor"</CS><CS color="#94a3b8">, </CS><CS color="#f97316">"validator"</CS><CS color="#94a3b8">{']'}</CS></div>
-            <div><CS color="#e2e8f0">{'}'}</CS></div>
-            <div className="mt-4"><CS color="#34d399">{'ey...jwk"'}</CS><CS color="#94a3b8">{': {...}'}</CS></div>
-          </div>
-        </div>
+        {/* Typing terminal */}
+        <TerminalWindow />
 
         {/* Hero cards — one per category */}
         <div className="flex flex-col gap-4 w-full max-w-full lg:max-w-[480px]">
@@ -224,18 +228,18 @@ export default function HomePage({ onLaunchEditor, onLaunchJson, onNavigate }: P
             </p>
           </div>
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-2 gap-3">
-            {CATEGORIES.map(cat => {
+            {CATEGORIES.map((cat, i) => {
               const live = cat.tools.filter(t => t.shipped).length
-              const firstShipped = cat.tools.find(t => t.shipped)
               return (
                 <HeroCard
                   key={cat.num}
+                  index={i}
                   icon={cat.icon}
                   accent={cat.accent}
                   title={cat.title}
                   live={live}
                   total={cat.tools.length}
-                  onClick={firstShipped ? () => navigate(firstShipped.page!) : undefined}
+                  onClick={() => document.getElementById(`category-${cat.num}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
                 />
               )
             })}
@@ -274,15 +278,21 @@ export default function HomePage({ onLaunchEditor, onLaunchJson, onNavigate }: P
 
 /* ── Hero card (per category) ────────────────────────────── */
 
-function HeroCard({ icon, accent, title, live, total, onClick }: {
+function HeroCard({ icon, accent, title, live, total, onClick, index }: {
   icon: string; accent: string; title: string
-  live: number; total: number; onClick?: () => void
+  live: number; total: number; onClick?: () => void; index: number
 }) {
   return (
     <div
       onClick={onClick}
       className={`rounded-xl p-4 transition-all duration-200 ${onClick ? 'cursor-pointer hover:scale-[1.03]' : 'cursor-default'}`}
-      style={{ background: '#243044', border: '1px solid rgba(255,255,255,0.08)' }}
+      style={{
+        background: 'rgba(255,255,255,0.05)',
+        border: '1px solid rgba(255,255,255,0.1)',
+        backdropFilter: 'blur(16px) saturate(1.6)',
+        WebkitBackdropFilter: 'blur(16px) saturate(1.6)',
+        animation: `fadeSlideUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) ${index * 80 + 150}ms both`,
+      }}
     >
       <SI path={icon} size={22} style={{ color: accent }} />
       <div className="text-white font-semibold text-sm mt-2 leading-tight">{title}</div>
@@ -301,12 +311,13 @@ function HeroCard({ icon, accent, title, live, total, onClick }: {
 
 function CategorySection({ category, onNavigate }: { category: Category; onNavigate: (page: string) => void }) {
   const live = category.tools.filter(t => t.shipped).length
+  const [gridRef, visible] = useInView()
   return (
-    <div className="mb-14">
+    <div id={`category-${category.num}`} className="mb-14">
       {/* Section header */}
       <div className="flex items-center gap-2 sm:gap-3 mb-5 min-w-0">
         <div className="flex items-center justify-center w-8 h-8 rounded-lg shrink-0"
-          style={{ background: `${category.accent}20`, border: `1px solid ${category.accent}35` }}>
+          style={{ background: `${category.accent}18`, border: `1px solid ${category.accent}40`, backdropFilter: 'blur(8px)', WebkitBackdropFilter: 'blur(8px)' }}>
           <SI path={category.icon} size={16} style={{ color: category.accent }} />
         </div>
         <h2 className="text-sm sm:text-base font-bold text-white truncate">{category.num}. {category.title}</h2>
@@ -320,9 +331,9 @@ function CategorySection({ category, onNavigate }: { category: Category; onNavig
       </div>
 
       {/* Tool cards grid */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3">
-        {category.tools.map(tool => (
-          <CompactCard key={tool.num} tool={tool} accent={category.accent} onNavigate={onNavigate} />
+      <div ref={gridRef} className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3">
+        {category.tools.map((tool, i) => (
+          <CompactCard key={tool.num} tool={tool} accent={category.accent} onNavigate={onNavigate} index={i} visible={visible} />
         ))}
       </div>
     </div>
@@ -331,26 +342,29 @@ function CategorySection({ category, onNavigate }: { category: Category; onNavig
 
 /* ── Compact tool card ───────────────────────────────────── */
 
-function CompactCard({ tool, accent, onNavigate }: {
-  tool: Tool; accent: string; onNavigate: (page: string) => void
+function CompactCard({ tool, accent, onNavigate, index, visible }: {
+  tool: Tool; accent: string; onNavigate: (page: string) => void; index: number; visible: boolean
 }) {
   const clickable = tool.shipped && !!tool.page
   return (
     <div
       onClick={clickable ? () => onNavigate(tool.page!) : undefined}
       title={!clickable ? 'Coming soon' : undefined}
-      className={`rounded-xl p-3 sm:p-4 flex flex-col gap-2 transition-all duration-200 ${
+      className={`rounded-xl p-3 sm:p-4 flex flex-col gap-2 transition-[transform,box-shadow] duration-200 ${
         clickable
           ? 'cursor-pointer active:scale-[0.98] hover:scale-[1.04] hover:shadow-lg'
           : 'opacity-50 cursor-not-allowed'
       }`}
       style={{
-        background: '#243044',
-        border: `1px solid ${clickable ? `${accent}30` : 'rgba(255,255,255,0.06)'}`,
-        boxShadow: clickable ? `0 0 0 0 ${accent}` : undefined,
+        background: clickable ? 'rgba(255,255,255,0.05)' : 'rgba(255,255,255,0.02)',
+        border: `1px solid ${clickable ? `rgba(255,255,255,0.1)` : 'rgba(255,255,255,0.05)'}`,
+        backdropFilter: 'blur(14px) saturate(1.5)',
+        WebkitBackdropFilter: 'blur(14px) saturate(1.5)',
+        opacity: visible ? undefined : 0,
+        animation: visible ? `fadeSlideUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) ${index * 60}ms both` : 'none',
       }}
-      onMouseEnter={e => { if (clickable) (e.currentTarget as HTMLElement).style.boxShadow = `0 4px 20px ${accent}25` }}
-      onMouseLeave={e => { if (clickable) (e.currentTarget as HTMLElement).style.boxShadow = 'none' }}
+      onMouseEnter={e => { if (clickable) { const el = e.currentTarget as HTMLElement; el.style.boxShadow = `0 8px 32px ${accent}30, inset 0 0 0 1px ${accent}40`; el.style.background = 'rgba(255,255,255,0.08)' } }}
+      onMouseLeave={e => { if (clickable) { const el = e.currentTarget as HTMLElement; el.style.boxShadow = 'none'; el.style.background = 'rgba(255,255,255,0.05)' } }}
     >
       {/* Top row: icon + number + badge */}
       <div className="flex items-start justify-between gap-1">
@@ -371,6 +385,108 @@ function CompactCard({ tool, accent, onNavigate }: {
   )
 }
 
+/* ── Terminal typing animation ───────────────────────────── */
+
+type TChar = { ch: string; color: string }
+
+const SCENE: { text: string; color: string }[][] = [
+  [{ text: '// DEV Magic Box · your local dev toolkit', color: '#4b5563' }],
+  [],
+  [
+    { text: 'import', color: '#c084fc' }, { text: ' { ', color: '#94a3b8' },
+    { text: 'format', color: '#60a5fa' }, { text: ', ', color: '#94a3b8' },
+    { text: 'hash', color: '#60a5fa' },   { text: ', ', color: '#94a3b8' },
+    { text: 'encode', color: '#60a5fa' }, { text: ' } from ', color: '#94a3b8' },
+    { text: "'devmagicbox'", color: '#34d399' },
+  ],
+  [],
+  [{ text: '// 1. Validate & pretty-print JSON', color: '#4b5563' }],
+  [
+    { text: 'const', color: '#c084fc' }, { text: ' data ', color: '#e2e8f0' },
+    { text: '= ', color: '#94a3b8' },   { text: 'format', color: '#60a5fa' },
+    { text: '(apiResponse, { indent: ', color: '#94a3b8' },
+    { text: '2', color: '#fbbf24' },    { text: ' })', color: '#94a3b8' },
+  ],
+  [{ text: '//  ✓ Valid JSON · 12 keys · 847 bytes', color: '#4ade80' }],
+  [],
+  [{ text: '// 2. Hash the payload', color: '#4b5563' }],
+  [
+    { text: 'const', color: '#c084fc' }, { text: ' sig ', color: '#e2e8f0' },
+    { text: '= ', color: '#94a3b8' },   { text: 'hash', color: '#60a5fa' },
+    { text: '.sha256(data + secret)', color: '#94a3b8' },
+  ],
+  [{ text: '//  → "3a7bd3e2360a3d29eea436..."', color: '#60a5fa' }],
+  [],
+  [{ text: '// 3. Base64-encode for API transit', color: '#4b5563' }],
+  [
+    { text: 'const', color: '#c084fc' }, { text: ' token ', color: '#e2e8f0' },
+    { text: '= ', color: '#94a3b8' },   { text: 'encode', color: '#60a5fa' },
+    { text: '.base64url(sig)', color: '#94a3b8' },
+  ],
+  [{ text: '//  ✓ Ready · nothing left the browser', color: '#4ade80' }],
+]
+
+function flattenScene(): TChar[] {
+  const out: TChar[] = []
+  SCENE.forEach((line, li) => {
+    line.forEach(seg => { for (const ch of seg.text) out.push({ ch, color: seg.color }) })
+    if (li < SCENE.length - 1) out.push({ ch: '\n', color: '' })
+  })
+  return out
+}
+
+function charDelay(ch: string): number {
+  if (ch === '\n') return 160 + Math.random() * 240
+  if (ch === ' ')  return 18  + Math.random() * 18
+  if ('(){}[].,:;'.includes(ch)) return 55 + Math.random() * 35
+  return 36 + Math.random() * 28
+}
+
+function TerminalWindow() {
+  const flat = useMemo(flattenScene, [])
+  const [cursor, setCursor] = useState(0)
+
+  useEffect(() => {
+    if (cursor >= flat.length) {
+      const t = setTimeout(() => setCursor(0), 2800)
+      return () => clearTimeout(t)
+    }
+    const t = setTimeout(() => setCursor(c => c + 1), charDelay(flat[cursor].ch))
+    return () => clearTimeout(t)
+  }, [cursor, flat])
+
+  const lines: TChar[][] = [[]]
+  for (const c of flat.slice(0, cursor)) {
+    if (c.ch === '\n') lines.push([])
+    else lines[lines.length - 1].push(c)
+  }
+
+  return (
+    <div className="rounded-2xl overflow-hidden flex-shrink-0 shadow-2xl hidden lg:block"
+      style={{ width: 460, background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.1)', backdropFilter: 'blur(20px) saturate(1.6)', WebkitBackdropFilter: 'blur(20px) saturate(1.6)' }}>
+      <div className="flex items-center gap-2 px-4 py-3"
+        style={{ background: 'rgba(255,255,255,0.04)', borderBottom: '1px solid rgba(255,255,255,0.07)' }}>
+        <span className="w-3 h-3 rounded-full bg-red-500/80" />
+        <span className="w-3 h-3 rounded-full bg-yellow-400/80" />
+        <span className="w-3 h-3 rounded-full bg-green-500/80" />
+        <span className="ml-3 text-xs font-mono" style={{ color: 'rgba(255,255,255,0.3)' }}>devmagicbox.ts</span>
+      </div>
+      <div className="py-4 font-mono text-[13px] leading-[1.7]" style={{ minHeight: 272 }}>
+        {lines.map((line, i) => (
+          <div key={i} className="flex items-start px-4 hover:bg-white/[0.02]">
+            <span className="select-none mr-4 text-right shrink-0"
+              style={{ color: '#374151', minWidth: 20, fontSize: 11, paddingTop: 2 }}>{i + 1}</span>
+            <span>
+              {line.map((c, j) => <span key={j} style={{ color: c.color }}>{c.ch}</span>)}
+              {i === lines.length - 1 && <span className="terminal-cursor" />}
+            </span>
+          </div>
+        ))}
+      </div>
+    </div>
+  )
+}
+
 /* ── Shared helpers ──────────────────────────────────────── */
 
 /** Inline SVG icon from a heroicons path string */
@@ -383,8 +499,4 @@ function SI({ path, size = 20, style }: { path: string; size?: number; style?: R
   )
 }
 
-/** Coloured code span for the hero window mock */
-function CS({ children, color, bold, underline }: { children: ReactNode; color: string; bold?: boolean; underline?: boolean }) {
-  return <span style={{ color, fontWeight: bold ? 700 : 400, textDecoration: underline ? 'underline' : undefined }}>{children}</span>
-}
 

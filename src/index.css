@@ -80,6 +80,28 @@ html, body, #root {
   background: transparent !important;
 }
 
+/* ── Scroll-reveal animation ──────────────────────────────── */
+@keyframes fadeSlideUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Terminal cursor blink ────────────────────────────────── */
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
+}
+.terminal-cursor {
+  display: inline-block;
+  width: 2px;
+  height: 14px;
+  background: #818cf8;
+  vertical-align: middle;
+  margin-left: 1px;
+  border-radius: 1px;
+  animation: blink 1s step-end infinite;
+}
+
 /* Print / Save as PDF */
 @media print {
   .no-print {
