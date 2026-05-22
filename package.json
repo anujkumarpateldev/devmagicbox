@@ -12,15 +12,21 @@
     "@codemirror/lang-json": "^6.0.2",
     "@codemirror/lang-markdown": "^6.3.2",
     "@codemirror/language-data": "^6.5.1",
+    "@types/diff": "^7.0.2",
+    "@types/js-yaml": "^4.0.9",
     "@types/qrcode": "^1.5.6",
     "@uiw/react-codemirror": "^4.23.7",
+    "diff": "^9.0.0",
+    "js-yaml": "^4.1.1",
     "qrcode": "^1.5.4",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "react-markdown": "^9.0.1",
     "react-split": "^2.0.14",
     "rehype-highlight": "^7.0.0",
-    "remark-gfm": "^4.0.0"
+    "remark-gfm": "^4.0.0",
+    "sql-formatter": "^15.8.0",
+    "ua-parser-js": "^2.0.10"
   },
   "devDependencies": {
     "@tailwindcss/typography": "^0.5.19",

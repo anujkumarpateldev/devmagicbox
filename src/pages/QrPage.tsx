@@ -306,7 +306,7 @@ export default function QrPage({ onHome }: Props) {
 
   return (
     <div className={darkMode ? 'dark' : ''}>
-      <div className="flex flex-col h-screen bg-slate-50 dark:bg-slate-900">
+      <div className="flex flex-col min-h-screen md:h-screen" style={{ background: 'linear-gradient(160deg, #1a2535 0%, #1e2d42 60%, #1a2535 100%)' }}>
         <QrToolbar
           darkMode={darkMode}
           onHome={onHome}
@@ -317,10 +317,10 @@ export default function QrPage({ onHome }: Props) {
           hasOutput={!!dataUrl}
         />
 
-        <div className="flex flex-1 overflow-hidden">
+        <div className="flex flex-col md:flex-row flex-1 md:overflow-hidden">
 
           {/* ── Left panel ─────────────────────────────────────── */}
-          <div className="w-[440px] shrink-0 flex flex-col border-r border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 overflow-y-auto">
+          <div className="w-full md:w-[440px] md:shrink-0 flex flex-col border-b md:border-b-0 md:border-r border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 overflow-y-auto">
 
             {/* Type selector */}
             <div className="p-5 border-b border-slate-100 dark:border-slate-800">
@@ -474,7 +474,7 @@ export default function QrPage({ onHome }: Props) {
           </div>
 
           {/* ── Right panel: QR preview ─────────────────────── */}
-          <div className="flex-1 flex flex-col items-center justify-center bg-slate-100 dark:bg-slate-800 p-10">
+          <div className="flex-1 flex flex-col items-center justify-center bg-slate-100 dark:bg-slate-800 p-4 sm:p-10 min-h-64">
             {error ? (
               <div className="flex flex-col items-center gap-3 text-center max-w-xs">
                 <div className="w-12 h-12 rounded-full bg-red-100 dark:bg-red-900/40 flex items-center justify-center">

@@ -40,7 +40,7 @@ export default function SubnetPage({ onHome }: Props) {
 
   return (
     <div className={darkMode ? 'dark' : ''}>
-      <div className="flex flex-col h-screen bg-slate-50 dark:bg-slate-900">
+      <div className="flex flex-col min-h-screen" style={{ background: 'linear-gradient(160deg, #1a2535 0%, #1e2d42 60%, #1a2535 100%)' }}>
         <SubnetToolbar
           darkMode={darkMode}
           onHome={onHome}
@@ -48,9 +48,8 @@ export default function SubnetPage({ onHome }: Props) {
           onToggleDark={() => setDarkMode(d => !d)}
         />
 
-        {/* Scrollable body */}
-        <div className="flex-1 overflow-y-auto">
-          <div className="max-w-5xl mx-auto px-6 py-8 space-y-8">
+        <div className="flex-1">
+          <div className="max-w-5xl mx-auto px-3 sm:px-6 py-6 sm:py-8 space-y-8">
 
             {/* ── Input ─────────────────────────────────────── */}
             <section>

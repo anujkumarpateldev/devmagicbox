@@ -16,38 +16,39 @@ export default function CipherToolbar({ darkMode, onHome, onClear, onSwap, onTog
   return (
     <>
       {authTab && <AuthModal defaultTab={authTab} onClose={() => setAuthTab(null)} />}
-      <header className="flex items-center gap-3 px-4 py-2 bg-white dark:bg-gray-900 border-b border-slate-200 dark:border-slate-700 select-none shrink-0">
+      <header className="flex items-center gap-3 px-4 py-2 border-b border-white/10 select-none shrink-0" style={{ background: 'rgba(26,37,53,0.97)' }}>
         <span onClick={onHome}
-          className="font-bold text-indigo-600 dark:text-indigo-400 text-base tracking-tight shrink-0 cursor-pointer hover:text-indigo-500 transition-colors">
-          DEV Magic Box
+          className="flex items-baseline gap-1.5 shrink-0 cursor-pointer hover:opacity-80 transition-opacity">
+          <span className="text-[9px] font-semibold tracking-[0.18em] text-white/50 uppercase">DEV</span>
+          <span className="text-sm font-bold text-white tracking-tight">Magic Box</span>
         </span>
 
-        <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-cyan-500/15 text-cyan-600 dark:text-cyan-400 border border-cyan-500/25 shrink-0">
+        <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-cyan-500/15 text-cyan-300 border border-cyan-500/25 shrink-0">
           CIPHER
         </span>
 
         <div className="flex-1" />
 
         <button onClick={onSwap}
-          className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors"
-          title="Swap input ↔ output and flip operation">
-          <SwapIcon /> Swap
+          className="flex items-center gap-1.5 px-2 sm:px-3 py-1.5 text-xs font-semibold rounded-md bg-white/10 text-white/80 hover:bg-white/20 transition-colors"
+          title="Swap input / output and flip operation">
+          <SwapIcon /> <span className="hidden sm:inline">Swap</span>
         </button>
 
         <button onClick={onClear}
-          className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
-          <ClearIcon /> Clear
+          className="flex items-center gap-1.5 px-2 sm:px-3 py-1.5 text-xs font-semibold rounded-md bg-white/10 text-white/80 hover:bg-white/20 transition-colors">
+          <ClearIcon /> <span className="hidden sm:inline">Clear</span>
         </button>
 
-        <div className="w-px h-4 bg-slate-200 dark:bg-slate-700" />
+        <div className="w-px h-4 bg-white/15" />
 
         <button onClick={onToggleDark}
-          className="p-1.5 rounded-md text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+          className="p-1.5 rounded-md text-white/60 hover:text-white hover:bg-white/10 transition-colors"
           title={darkMode ? 'Light mode' : 'Dark mode'}>
           {darkMode ? <SunIcon /> : <MoonIcon />}
         </button>
 
-        <div className="w-px h-4 bg-slate-200 dark:bg-slate-700" />
+        <div className="w-px h-4 bg-white/15" />
         <UserMenu onOpenAuth={(tab) => setAuthTab(tab ?? 'login')} />
       </header>
     </>

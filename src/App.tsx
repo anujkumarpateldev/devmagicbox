@@ -1,4 +1,4 @@
-import { useState, useCallback, useRef } from 'react'
+﻿import { useState, useCallback, useRef, useEffect } from 'react'
 import HomePage from './pages/HomePage'
 import JsonPage from './pages/JsonPage'
 import QrPage from './pages/QrPage'
@@ -9,17 +9,39 @@ import HashPage from './pages/HashPage'
 import CsvPage from './pages/CsvPage'
 import HmacPage from './pages/HmacPage'
 import CipherPage from './pages/CipherPage'
+import PasswordPage from './pages/PasswordPage'
+import XmlPage from './pages/XmlPage'
+import YamlPage from './pages/YamlPage'
+import SqlPage from './pages/SqlPage'
+import UrlEncoderPage from './pages/UrlEncoderPage'
+import Base64Page from './pages/Base64Page'
+import HtmlEntityPage from './pages/HtmlEntityPage'
+import BaseConverterPage from './pages/BaseConverterPage'
+import DiffPage from './pages/DiffPage'
+import RegexPage from './pages/RegexPage'
+import CaseConverterPage from './pages/CaseConverterPage'
+import TextInspectorPage from './pages/TextInspectorPage'
+import UaParserPage from './pages/UaParserPage'
+import QueryStringPage from './pages/QueryStringPage'
+import HttpStatusPage from './pages/HttpStatusPage'
+import ColorConverterPage from './pages/ColorConverterPage'
+import TimestampPage from './pages/TimestampPage'
+import CronPage from './pages/CronPage'
+import LoremPage from './pages/LoremPage'
+import UrlParserPage from './pages/UrlParserPage'
 import Toolbar from './components/Toolbar'
 import Editor from './components/Editor'
 import Preview from './components/Preview'
 import SplitPane from './components/SplitPane'
 import { useMarkdown } from './hooks/useMarkdown'
 
-type Page = 'home' | 'editor' | 'json' | 'qr' | 'subnet' | 'uuid' | 'jwt' | 'hash' | 'csv' | 'hmac' | 'cipher'
+type Page = 'home' | 'editor' | 'json' | 'qr' | 'subnet' | 'uuid' | 'jwt' | 'hash' | 'csv' | 'hmac' | 'cipher' | 'password' | 'timestamp' | 'cron' | 'lorem' | 'urlparser' | 'xml' | 'yaml' | 'sql' | 'urlencoder' | 'base64' | 'htmlentity' | 'baseconverter' | 'diff' | 'regex' | 'caseconverter' | 'textinspector' | 'uaparser' | 'querystring' | 'httpstatus' | 'colorconverter'
 
 export default function App() {
   const [page, setPage] = useState<Page>('home')
   const [darkMode, setDarkMode] = useState(false)
+
+  useEffect(() => { window.scrollTo(0, 0) }, [page])
   const { markdown, filename, wordCount, charCount, setMarkdown, loadFile, downloadFile } = useMarkdown()
 
   const editorScrollDOM = useRef<HTMLElement | null>(null)
@@ -105,13 +127,93 @@ export default function App() {
     return <CipherPage onHome={() => setPage('home')} />
   }
 
+  if (page === 'password') {
+    return <PasswordPage onHome={() => setPage('home')} />
+  }
+
+  if (page === 'timestamp') {
+    return <TimestampPage onHome={() => setPage('home')} />
+  }
+
+  if (page === 'cron') {
+    return <CronPage onHome={() => setPage('home')} />
+  }
+
+  if (page === 'lorem') {
+    return <LoremPage onHome={() => setPage('home')} />
+  }
+
+  if (page === 'urlparser') {
+    return <UrlParserPage onHome={() => setPage('home')} />
+  }
+
+  if (page === 'xml') {
+    return <XmlPage onHome={() => setPage('home')} />
+  }
+
+  if (page === 'yaml') {
+    return <YamlPage onHome={() => setPage('home')} />
+  }
+
+  if (page === 'sql') {
+    return <SqlPage onHome={() => setPage('home')} />
+  }
+
+  if (page === 'urlencoder') {
+    return <UrlEncoderPage onHome={() => setPage('home')} />
+  }
+
+  if (page === 'base64') {
+    return <Base64Page onHome={() => setPage('home')} />
+  }
+
+  if (page === 'htmlentity') {
+    return <HtmlEntityPage onHome={() => setPage('home')} />
+  }
+
+  if (page === 'baseconverter') {
+    return <BaseConverterPage onHome={() => setPage('home')} />
+  }
+
+  if (page === 'diff') {
+    return <DiffPage onHome={() => setPage('home')} />
+  }
+
+  if (page === 'regex') {
+    return <RegexPage onHome={() => setPage('home')} />
+  }
+
+  if (page === 'caseconverter') {
+    return <CaseConverterPage onHome={() => setPage('home')} />
+  }
+
+  if (page === 'textinspector') {
+    return <TextInspectorPage onHome={() => setPage('home')} />
+  }
+
+  if (page === 'uaparser') {
+    return <UaParserPage onHome={() => setPage('home')} />
+  }
+
+  if (page === 'querystring') {
+    return <QueryStringPage onHome={() => setPage('home')} />
+  }
+
+  if (page === 'httpstatus') {
+    return <HttpStatusPage onHome={() => setPage('home')} />
+  }
+
+  if (page === 'colorconverter') {
+    return <ColorConverterPage onHome={() => setPage('home')} />
+  }
+
   return (
     <div
       className={darkMode ? 'dark' : ''}
       onDragOver={(e) => e.preventDefault()}
       onDrop={handleDrop}
     >
-      <div className="flex flex-col h-screen bg-slate-50 dark:bg-slate-900">
+      <div className="flex flex-col h-screen" style={{ background: 'linear-gradient(160deg, #1a2535 0%, #1e2d42 60%, #1a2535 100%)' }}>
         <Toolbar
           filename={filename}
           wordCount={wordCount}
@@ -143,3 +245,4 @@ export default function App() {
     </div>
   )
 }
+

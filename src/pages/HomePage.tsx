@@ -50,20 +50,20 @@ const CATEGORIES: Category[] = [
     num: 1, title: 'Data Formatting & Validation', accent: '#818cf8', icon: P.code,
     tools: [
       { num: 1,  title: 'JSON Formatter',       desc: 'Beautify, minify & validate JSON',           icon: P.code,    shipped: true,  page: 'json'   },
-      { num: 2,  title: 'XML Formatter',         desc: 'Format & validate XML with tree view',       icon: P.code,    shipped: false },
-      { num: 3,  title: 'YAML ↔ JSON',          desc: 'Bidirectional conversion for configs',       icon: P.arrows,  shipped: false },
+      { num: 2,  title: 'XML Formatter',         desc: 'Format & validate XML with tree view',       icon: P.code,    shipped: true,  page: 'xml'    },
+      { num: 3,  title: 'YAML ↔ JSON',          desc: 'Bidirectional conversion for configs',       icon: P.arrows,  shipped: true,  page: 'yaml'   },
       { num: 4,  title: 'CSV → JSON / XML',      desc: 'Tabular data to API-friendly formats',      icon: P.table,   shipped: true,  page: 'csv'    },
-      { num: 5,  title: 'SQL Formatter',         desc: 'Clean up long unreadable SQL queries',      icon: P.db,      shipped: false },
+      { num: 5,  title: 'SQL Formatter',         desc: 'Clean up long unreadable SQL queries',      icon: P.db,      shipped: true,  page: 'sql'    },
     ],
   },
   {
     num: 2, title: 'Encoders & Decoders', accent: '#fbbf24', icon: P.lock,
     tools: [
-      { num: 6,  title: 'URL Encoder/Decoder',  desc: '%-encode special URL characters',           icon: P.link,    shipped: false },
-      { num: 7,  title: 'Base64 Encoder',        desc: 'Binary data in text environments',          icon: P.lock,    shipped: false },
+      { num: 6,  title: 'URL Encoder/Decoder',  desc: '%-encode special URL characters',           icon: P.link,    shipped: true,  page: 'urlencoder'    },
+      { num: 7,  title: 'Base64 Encoder',        desc: 'Binary data in text environments',          icon: P.lock,    shipped: true,  page: 'base64'        },
       { num: 8,  title: 'JWT Debugger',          desc: 'Decode header, payload & signature',        icon: P.shield,  shipped: true,  page: 'jwt'    },
-      { num: 9,  title: 'HTML Entity Encoder',   desc: '< ↔ &lt; for XSS prevention',              icon: P.code,    shipped: false },
-      { num: 10, title: 'Hex/Binary/Decimal',    desc: 'Cross-base number & string conversion',     icon: P.hash,    shipped: false },
+      { num: 9,  title: 'HTML Entity Encoder',   desc: '< ↔ &lt; for XSS prevention',              icon: P.code,    shipped: true,  page: 'htmlentity'    },
+      { num: 10, title: 'Hex/Binary/Decimal',    desc: 'Cross-base number & string conversion',     icon: P.hash,    shipped: true,  page: 'baseconverter' },
     ],
   },
   {
@@ -72,38 +72,38 @@ const CATEGORIES: Category[] = [
       { num: 11, title: 'Hash Generators',       desc: 'MD5, SHA-1, SHA-256, SHA-512 checksums',   icon: P.hash,    shipped: true,  page: 'hash'   },
       { num: 12, title: 'HMAC Generator',        desc: 'Keyed MAC for testing API webhooks',        icon: P.key,     shipped: true,  page: 'hmac'   },
       { num: 13, title: 'Cipher Tools',          desc: 'AES, RSA, DES encrypt/decrypt',            icon: P.lock,    shipped: true,  page: 'cipher' },
-      { num: 14, title: 'Password Generator',    desc: 'Configurable random secrets & API keys',   icon: P.sparkle, shipped: false },
+      { num: 14, title: 'Password Generator',    desc: 'Configurable random secrets & API keys',   icon: P.sparkle, shipped: true,  page: 'password' },
       { num: 15, title: 'UUID / GUID',           desc: 'Bulk v4 / v1 UUIDs for DB seeding',        icon: P.info,    shipped: true,  page: 'uuid'   },
     ],
   },
   {
     num: 4, title: 'Text & Code Utilities', accent: '#4ade80', icon: P.doc,
     tools: [
-      { num: 16, title: 'Text Diff Checker',     desc: 'Side-by-side visual diff of text & code',  icon: P.arrows,  shipped: false },
-      { num: 17, title: 'Regex Tester',          desc: 'Real-time match highlighting',             icon: P.search,  shipped: false },
-      { num: 18, title: 'Case Converter',        desc: 'camelCase, snake_case, kebab, PASCAL…',    icon: P.bars,    shipped: false },
+      { num: 16, title: 'Text Diff Checker',     desc: 'Side-by-side visual diff of text & code',  icon: P.arrows,  shipped: true,  page: 'diff'          },
+      { num: 17, title: 'Regex Tester',          desc: 'Real-time match highlighting',             icon: P.search,  shipped: true,  page: 'regex'         },
+      { num: 18, title: 'Case Converter',        desc: 'camelCase, snake_case, kebab, PASCAL…',    icon: P.bars,    shipped: true,  page: 'caseconverter' },
       { num: 19, title: 'Markdown Previewer',    desc: 'Split-screen editor with live render',     icon: P.doc,     shipped: true,  page: 'editor' },
-      { num: 20, title: 'Text Inspector',        desc: 'Count, clean & sort lines of text',        icon: P.bars,    shipped: false },
+      { num: 20, title: 'Text Inspector',        desc: 'Count, clean & sort lines of text',        icon: P.bars,    shipped: true,  page: 'textinspector' },
     ],
   },
   {
     num: 5, title: 'Web & Network Utilities', accent: '#60a5fa', icon: P.globe,
     tools: [
-      { num: 21, title: 'User-Agent Parser',     desc: 'OS, browser & device from UA string',      icon: P.info,    shipped: false },
-      { num: 22, title: 'Query String Parser',   desc: 'URL string → readable key-value table',    icon: P.link,    shipped: false },
+      { num: 21, title: 'User-Agent Parser',     desc: 'OS, browser & device from UA string',      icon: P.info,    shipped: true,  page: 'uaparser'      },
+      { num: 22, title: 'Query String Parser',   desc: 'URL string → readable key-value table',    icon: P.link,    shipped: true,  page: 'querystring'   },
       { num: 23, title: 'IP & Subnet Calc',      desc: 'CIDR, broadcast, host range',              icon: P.globe,   shipped: true,  page: 'subnet' },
-      { num: 24, title: 'HTTP Status Codes',     desc: 'Searchable directory of all HTTP codes',   icon: P.info,    shipped: false },
-      { num: 25, title: 'Color Converter',       desc: 'HEX ↔ RGB ↔ HSL ↔ CMYK',                 icon: P.swatch,  shipped: false },
+      { num: 24, title: 'HTTP Status Codes',     desc: 'Searchable directory of all HTTP codes',   icon: P.info,    shipped: true,  page: 'httpstatus'    },
+      { num: 25, title: 'Color Converter',       desc: 'HEX ↔ RGB ↔ HSL ↔ CMYK',                 icon: P.swatch,  shipped: true,  page: 'colorconverter'},
     ],
   },
   {
     num: 6, title: 'Time & Data Generators', accent: '#c084fc', icon: P.clock,
     tools: [
-      { num: 26, title: 'Unix Timestamp',        desc: 'Human dates ↔ Epoch seconds/ms',           icon: P.clock,   shipped: false },
-      { num: 27, title: 'Cron Parser',           desc: '*/15 * * * * → "Every 15 minutes"',        icon: P.calendar,shipped: false },
-      { num: 28, title: 'Lorem Ipsum',           desc: 'Placeholder text & structured mock data',  icon: P.doc,     shipped: false },
+      { num: 26, title: 'Unix Timestamp',        desc: 'Human dates ↔ Epoch seconds/ms',           icon: P.clock,   shipped: true,  page: 'timestamp' },
+      { num: 27, title: 'Cron Parser',           desc: '*/15 * * * * → "Every 15 minutes"',        icon: P.calendar,shipped: true,  page: 'cron'   },
+      { num: 28, title: 'Lorem Ipsum',           desc: 'Placeholder text & structured mock data',  icon: P.doc,     shipped: true,  page: 'lorem'  },
       { num: 29, title: 'QR Code Generator',     desc: 'URLs & text → downloadable QR image',      icon: P.qr,      shipped: true,  page: 'qr'     },
-      { num: 30, title: 'URL Parser',            desc: 'Protocol, path, query, hash breakdown',    icon: P.link,    shipped: false },
+      { num: 30, title: 'URL Parser',            desc: 'Protocol, path, query, hash breakdown',    icon: P.link,    shipped: true,  page: 'urlparser' },
     ],
   },
 ]
@@ -120,6 +120,7 @@ interface Props {
 
 export default function HomePage({ onLaunchEditor, onLaunchJson, onNavigate }: Props) {
   const [authTab, setAuthTab] = useState<'login' | 'register' | null>(null)
+  const [menuOpen, setMenuOpen] = useState(false)
 
   const navigate = (page: string) => {
     if (page === 'editor') onLaunchEditor()
@@ -132,33 +133,61 @@ export default function HomePage({ onLaunchEditor, onLaunchJson, onNavigate }: P
   return (
     <div className="min-h-screen" style={{ background: 'linear-gradient(160deg, #1a2535 0%, #1e2d42 60%, #1a2535 100%)' }}>
       {/* Sticky navbar */}
-      <nav className="sticky top-0 z-20 flex items-center px-10 py-4 border-b border-white/10"
+      <nav className="sticky top-0 z-20 border-b border-white/10"
         style={{ background: 'rgba(26,37,53,0.88)', backdropFilter: 'blur(12px)' }}>
-        <div className="flex items-center gap-3 mr-14">
-          <img src="/logo.png" alt="DEV Magic Box" className="w-9 h-9 rounded-lg object-cover" />
-          <div className="leading-tight">
-            <div className="text-[10px] tracking-[0.2em] text-white/60 font-medium">DEV</div>
-            <div className="text-sm tracking-[0.15em] text-white font-bold">Magic Box</div>
+        <div className="flex items-center px-4 sm:px-6 lg:px-10 py-4">
+          <div className="flex items-center gap-3 mr-4 sm:mr-8 lg:mr-14">
+            <img src="/logo.png" alt="DEV Magic Box" className="w-9 h-9 rounded-lg object-cover" />
+            <div className="leading-tight">
+              <div className="text-[10px] tracking-[0.2em] text-white/60 font-medium">DEV</div>
+              <div className="text-sm tracking-[0.15em] text-white font-bold">Magic Box</div>
+            </div>
           </div>
+          <div className="hidden sm:flex items-center gap-5 lg:gap-8 text-sm">
+            <a href="#hero" className="text-white font-semibold cursor-pointer">Home</a>
+            <a href="#tools" className="text-white/50 hover:text-white/80 cursor-pointer transition-colors">Tools</a>
+            <span className="text-white/50 hover:text-white/80 cursor-pointer transition-colors">API</span>
+            <span className="text-white/50 hover:text-white/80 cursor-pointer transition-colors">Settings</span>
+          </div>
+          <div className="flex-1" />
+          <span className="hidden md:flex items-center gap-1.5 mr-4 lg:mr-6 text-xs text-white/40">
+            <span className="w-2 h-2 rounded-full bg-emerald-400" />
+            {shippedTotal} tools live
+          </span>
+          <UserMenu dark onOpenAuth={(tab) => setAuthTab(tab ?? 'login')} />
+          {/* Mobile hamburger */}
+          <button
+            className="sm:hidden ml-3 p-1.5 rounded-lg text-white/60 hover:text-white hover:bg-white/10 transition-colors"
+            onClick={() => setMenuOpen(o => !o)}
+            aria-label="Toggle menu"
+          >
+            <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2}>
+              {menuOpen
+                ? <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
+                : <path strokeLinecap="round" strokeLinejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+              }
+            </svg>
+          </button>
         </div>
-        <div className="flex items-center gap-8 text-sm">
-          <a href="#hero" className="text-white font-semibold cursor-pointer">Home</a>
-          <a href="#tools" className="text-white/50 hover:text-white/80 cursor-pointer transition-colors">Tools</a>
-          <span className="text-white/50 hover:text-white/80 cursor-pointer transition-colors">API</span>
-          <span className="text-white/50 hover:text-white/80 cursor-pointer transition-colors">Settings</span>
-        </div>
-        <div className="flex-1" />
-        <span className="hidden md:flex items-center gap-1.5 mr-6 text-xs text-white/40">
-          <span className="w-2 h-2 rounded-full bg-emerald-400" />
-          {shippedTotal} tools live
-        </span>
-        <UserMenu dark onOpenAuth={(tab) => setAuthTab(tab ?? 'login')} />
+        {/* Mobile nav dropdown */}
+        {menuOpen && (
+          <div className="sm:hidden border-t border-white/10 px-4 py-3 flex flex-col gap-3 text-sm">
+            <a href="#hero" className="text-white font-semibold" onClick={() => setMenuOpen(false)}>Home</a>
+            <a href="#tools" className="text-white/60" onClick={() => setMenuOpen(false)}>Tools</a>
+            <span className="text-white/60">API</span>
+            <span className="text-white/60">Settings</span>
+            <span className="flex items-center gap-1.5 text-xs text-white/40 pt-1">
+              <span className="w-2 h-2 rounded-full bg-emerald-400" />
+              {shippedTotal} tools live
+            </span>
+          </div>
+        )}
       </nav>
 
       {authTab && <AuthModal defaultTab={authTab} onClose={() => setAuthTab(null)} />}
 
       {/* ── Hero ──────────────────────────────────────────── */}
-      <section id="hero" className="flex items-center justify-center gap-10 px-12 py-16 min-h-[calc(100vh-64px)]">
+      <section id="hero" className="flex flex-col lg:flex-row items-center justify-center gap-8 lg:gap-10 px-4 sm:px-8 lg:px-12 py-10 lg:py-16 min-h-[calc(100vh-64px)]">
         {/* Code window mock */}
         <div className="rounded-2xl overflow-hidden flex-shrink-0 shadow-2xl hidden lg:block"
           style={{ width: 460, background: '#1f2d3e', border: '1px solid rgba(255,255,255,0.08)' }}>
@@ -183,10 +212,10 @@ export default function HomePage({ onLaunchEditor, onLaunchJson, onNavigate }: P
         </div>
 
         {/* Hero cards — one per category */}
-        <div className="flex flex-col gap-4 max-w-[480px] w-full">
+        <div className="flex flex-col gap-4 w-full max-w-full lg:max-w-[480px]">
           <div className="mb-2">
             <p className="text-xs font-semibold tracking-widest text-indigo-400/80 uppercase mb-3">DEV Magic Box</p>
-            <h1 className="text-3xl font-bold text-white leading-tight">
+            <h1 className="text-2xl sm:text-3xl font-bold text-white leading-tight">
               The developer tools you trust,<br />
               <span style={{ color: '#818cf8' }}>without the ad tracker</span> trust issues.
             </h1>
@@ -194,7 +223,7 @@ export default function HomePage({ onLaunchEditor, onLaunchJson, onNavigate }: P
               Stop pasting sensitive data into sketchy websites. 30+ essential developer utilities—JSON formatters, JWT decoders, regex testers, crypto hashers—in a single blazing-fast workspace. No context-switching, no ad clutter, <span className="text-white/80 font-medium">absolutely no data tracking.</span>
             </p>
           </div>
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-2 gap-3">
             {CATEGORIES.map(cat => {
               const live = cat.tools.filter(t => t.shipped).length
               const firstShipped = cat.tools.find(t => t.shipped)
@@ -222,7 +251,7 @@ export default function HomePage({ onLaunchEditor, onLaunchJson, onNavigate }: P
       </section>
 
       {/* ── Full catalog ──────────────────────────────────── */}
-      <section id="tools" className="max-w-7xl mx-auto px-8 pb-20">
+      <section id="tools" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-20">
         {/* Divider */}
         <div className="flex items-center gap-4 mb-12">
           <div className="flex-1 h-px bg-white/10" />
@@ -275,23 +304,23 @@ function CategorySection({ category, onNavigate }: { category: Category; onNavig
   return (
     <div className="mb-14">
       {/* Section header */}
-      <div className="flex items-center gap-3 mb-5">
+      <div className="flex items-center gap-2 sm:gap-3 mb-5 min-w-0">
         <div className="flex items-center justify-center w-8 h-8 rounded-lg shrink-0"
           style={{ background: `${category.accent}20`, border: `1px solid ${category.accent}35` }}>
           <SI path={category.icon} size={16} style={{ color: category.accent }} />
         </div>
-        <h2 className="text-base font-bold text-white">{category.num}. {category.title}</h2>
+        <h2 className="text-sm sm:text-base font-bold text-white truncate">{category.num}. {category.title}</h2>
         {live > 0 && (
-          <span className="text-xs font-semibold px-2 py-0.5 rounded-full"
+          <span className="shrink-0 text-xs font-semibold px-2 py-0.5 rounded-full"
             style={{ background: 'rgba(74,222,128,0.12)', color: '#4ade80', border: '1px solid rgba(74,222,128,0.25)' }}>
             {live} live
           </span>
         )}
-        <div className="flex-1 h-px bg-white/8 ml-1" />
+        <div className="flex-1 h-px bg-white/8 ml-1 min-w-0" />
       </div>
 
       {/* Tool cards grid */}
-      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3">
+      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3">
         {category.tools.map(tool => (
           <CompactCard key={tool.num} tool={tool} accent={category.accent} onNavigate={onNavigate} />
         ))}
@@ -310,9 +339,9 @@ function CompactCard({ tool, accent, onNavigate }: {
     <div
       onClick={clickable ? () => onNavigate(tool.page!) : undefined}
       title={!clickable ? 'Coming soon' : undefined}
-      className={`rounded-xl p-4 flex flex-col gap-2 transition-all duration-200 ${
+      className={`rounded-xl p-3 sm:p-4 flex flex-col gap-2 transition-all duration-200 ${
         clickable
-          ? 'cursor-pointer hover:scale-[1.04] hover:shadow-lg'
+          ? 'cursor-pointer active:scale-[0.98] hover:scale-[1.04] hover:shadow-lg'
           : 'opacity-50 cursor-not-allowed'
       }`}
       style={{

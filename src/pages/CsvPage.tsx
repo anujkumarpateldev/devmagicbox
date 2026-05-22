@@ -54,7 +54,7 @@ export default function CsvPage({ onHome }: Props) {
 
   return (
     <div className={darkMode ? 'dark' : ''}>
-      <div className="flex flex-col h-screen bg-slate-50 dark:bg-slate-900">
+      <div className="flex flex-col min-h-screen md:h-screen" style={{ background: 'linear-gradient(160deg, #1a2535 0%, #1e2d42 60%, #1a2535 100%)' }}>
         <CsvToolbar
           darkMode={darkMode}
           onHome={onHome}
@@ -63,9 +63,9 @@ export default function CsvPage({ onHome }: Props) {
           onToggleDark={() => setDarkMode(d => !d)}
         />
 
-        <div className="flex flex-1 overflow-hidden">
+        <div className="flex flex-col md:flex-row flex-1 md:overflow-hidden">
           {/* ── Left panel: CSV input ── */}
-          <div className="w-96 shrink-0 border-r border-slate-200 dark:border-slate-700 flex flex-col bg-white dark:bg-slate-900">
+          <div className="w-full md:w-96 md:shrink-0 border-b md:border-b-0 md:border-r border-slate-200 dark:border-slate-700 flex flex-col bg-white dark:bg-slate-900">
             <div
               className="flex-1 flex flex-col p-4 gap-3 min-h-0"
               onDragOver={e => e.preventDefault()}

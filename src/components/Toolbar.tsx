@@ -35,34 +35,39 @@ export default function Toolbar({
   return (
     <>
     {authTab && <AuthModal defaultTab={authTab} onClose={() => setAuthTab(null)} />}
-    <header className="flex items-center gap-3 px-4 py-2 bg-white dark:bg-gray-900 border-b border-gray-200 dark:border-gray-700 select-none no-print">
+    <header className="flex items-center gap-3 px-4 py-2 border-b border-white/10 select-none no-print shrink-0" style={{ background: 'rgba(26,37,53,0.97)' }}>
       {/* Logo / Home */}
       <span
         onClick={onHome}
-        className="font-bold text-indigo-600 dark:text-indigo-400 text-lg tracking-tight shrink-0 cursor-pointer hover:text-indigo-500 transition-colors"
+        className="flex items-baseline gap-1.5 shrink-0 cursor-pointer hover:opacity-80 transition-opacity"
         title="Back to Home"
       >
-        DEV Magic Box
+        <span className="text-[9px] font-semibold tracking-[0.18em] text-white/50 uppercase">DEV</span>
+        <span className="text-sm font-bold text-white tracking-tight">Magic Box</span>
+      </span>
+
+      <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-teal-500/15 text-teal-300 border border-teal-500/25 shrink-0">
+        MD
       </span>
 
       {/* Filename */}
-      <span className="text-sm text-gray-500 dark:text-gray-400 truncate max-w-xs">
+      <span className="text-sm text-white/50 truncate max-w-xs">
         {filename}
       </span>
 
       <div className="flex-1" />
 
       {/* Stats */}
-      <span className="text-xs text-gray-400 dark:text-gray-500 hidden sm:block">
+      <span className="text-xs text-white/40 hidden sm:block">
         {wordCount} words · {charCount} chars
       </span>
 
       {/* Upload */}
       <button
         onClick={() => inputRef.current?.click()}
-        className="flex items-center gap-1.5 px-3 py-1.5 text-sm rounded-md bg-indigo-50 dark:bg-indigo-900/40 text-indigo-700 dark:text-indigo-300 hover:bg-indigo-100 dark:hover:bg-indigo-900 transition-colors"
+        className="flex items-center gap-1.5 px-2 sm:px-3 py-1.5 text-xs font-semibold rounded-md bg-indigo-600/90 text-white hover:bg-indigo-600 transition-colors"
       >
-        <UploadIcon /> Upload
+        <UploadIcon /> <span className="hidden sm:inline">Upload</span>
       </button>
       <input
         ref={inputRef}
@@ -75,15 +80,15 @@ export default function Toolbar({
       {/* Download */}
       <button
         onClick={onDownload}
-        className="flex items-center gap-1.5 px-3 py-1.5 text-sm rounded-md bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors"
+        className="flex items-center gap-1.5 px-2 sm:px-3 py-1.5 text-xs font-semibold rounded-md bg-white/10 text-white/80 hover:bg-white/20 transition-colors"
       >
-        <DownloadIcon /> Download
+        <DownloadIcon /> <span className="hidden sm:inline">Download</span>
       </button>
 
       {/* Print PDF */}
       <button
         onClick={() => window.print()}
-        className="flex items-center gap-1.5 px-3 py-1.5 text-sm rounded-md bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors"
+        className="flex items-center gap-1.5 px-2 sm:px-3 py-1.5 text-xs font-semibold rounded-md bg-white/10 text-white/80 hover:bg-white/20 transition-colors hidden sm:flex"
         title="Print / Save as PDF"
       >
         <PrintIcon /> Print PDF
@@ -92,14 +97,14 @@ export default function Toolbar({
       {/* Dark mode toggle */}
       <button
         onClick={onToggleDark}
-        className="p-1.5 rounded-md text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
+        className="p-1.5 rounded-md text-white/60 hover:text-white hover:bg-white/10 transition-colors"
         title={darkMode ? 'Light mode' : 'Dark mode'}
       >
         {darkMode ? <SunIcon /> : <MoonIcon />}
       </button>
 
       {/* Divider */}
-      <div className="w-px h-5 bg-gray-200 dark:bg-gray-700" />
+      <div className="w-px h-4 bg-white/15" />
 
       {/* User */}
       <UserMenu onOpenAuth={(tab) => setAuthTab(tab ?? 'login')} />

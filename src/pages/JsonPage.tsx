@@ -1,4 +1,4 @@
-import { useState, useRef, useCallback } from 'react'
+﻿import { useState, useRef, useCallback } from 'react'
 import JsonEditor from '../components/JsonEditor'
 import JsonPreview from '../components/JsonPreview'
 import JsonToolbar from '../components/JsonToolbar'
@@ -56,7 +56,7 @@ export default function JsonPage({ onHome }: Props) {
       onDragOver={(e) => e.preventDefault()}
       onDrop={handleDrop}
     >
-      <div className="flex flex-col h-screen bg-slate-50 dark:bg-slate-900">
+      <div className="flex flex-col h-screen" style={{ background: 'linear-gradient(160deg, #1a2535 0%, #1e2d42 60%, #1a2535 100%)' }}>
         <JsonToolbar
           filename={filename}
           isValid={isValid}
@@ -93,3 +93,4 @@ export default function JsonPage({ onHome }: Props) {
     </div>
   )
 }
+

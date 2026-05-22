@@ -95,7 +95,7 @@ export default function UuidPage({ onHome }: Props) {
 
   return (
     <div className={darkMode ? 'dark' : ''}>
-      <div className="flex flex-col h-screen bg-slate-50 dark:bg-slate-900">
+      <div className="flex flex-col min-h-screen md:h-screen" style={{ background: 'linear-gradient(160deg, #1a2535 0%, #1e2d42 60%, #1a2535 100%)' }}>
         <UuidToolbar
           darkMode={darkMode}
           count={opts.version === 'nil' ? 1 : opts.count}
@@ -108,10 +108,10 @@ export default function UuidPage({ onHome }: Props) {
           justCopied={copiedAll}
         />
 
-        <div className="flex flex-1 overflow-hidden">
+        <div className="flex flex-col md:flex-row flex-1 md:overflow-hidden">
 
           {/* ── Left: Options ──────────────────────────────── */}
-          <div className="w-72 shrink-0 flex flex-col border-r border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 overflow-y-auto">
+          <div className="w-full md:w-72 md:shrink-0 flex flex-col border-b md:border-b-0 md:border-r border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 overflow-y-auto">
 
             {/* Version */}
             <div className="p-5 border-b border-slate-100 dark:border-slate-800">
