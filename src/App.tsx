@@ -29,13 +29,14 @@ import TimestampPage from './pages/TimestampPage'
 import CronPage from './pages/CronPage'
 import LoremPage from './pages/LoremPage'
 import UrlParserPage from './pages/UrlParserPage'
+import TimerPage from './pages/TimerPage'
 import Toolbar from './components/Toolbar'
 import Editor from './components/Editor'
 import Preview from './components/Preview'
 import SplitPane from './components/SplitPane'
 import { useMarkdown } from './hooks/useMarkdown'
 
-type Page = 'home' | 'editor' | 'json' | 'qr' | 'subnet' | 'uuid' | 'jwt' | 'hash' | 'csv' | 'hmac' | 'cipher' | 'password' | 'timestamp' | 'cron' | 'lorem' | 'urlparser' | 'xml' | 'yaml' | 'sql' | 'urlencoder' | 'base64' | 'htmlentity' | 'baseconverter' | 'diff' | 'regex' | 'caseconverter' | 'textinspector' | 'uaparser' | 'querystring' | 'httpstatus' | 'colorconverter'
+type Page = 'home' | 'editor' | 'json' | 'qr' | 'subnet' | 'uuid' | 'jwt' | 'hash' | 'csv' | 'hmac' | 'cipher' | 'password' | 'timestamp' | 'cron' | 'lorem' | 'urlparser' | 'xml' | 'yaml' | 'sql' | 'urlencoder' | 'base64' | 'htmlentity' | 'baseconverter' | 'diff' | 'regex' | 'caseconverter' | 'textinspector' | 'uaparser' | 'querystring' | 'httpstatus' | 'colorconverter' | 'timer'
 
 export default function App() {
   const [page, setPage] = useState<Page>('home')
@@ -205,6 +206,10 @@ export default function App() {
 
   if (page === 'colorconverter') {
     return <ColorConverterPage onHome={() => setPage('home')} />
+  }
+
+  if (page === 'timer') {
+    return <TimerPage onHome={() => setPage('home')} />
   }
 
   return (
