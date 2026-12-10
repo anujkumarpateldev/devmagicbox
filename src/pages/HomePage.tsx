@@ -122,6 +122,7 @@ const CATEGORIES: Category[] = [
       { num: 28, title: 'Lorem Ipsum',           desc: 'Placeholder text & structured mock data',  icon: P.doc,     shipped: true,  page: 'lorem'  },
       { num: 29, title: 'QR Code Generator',     desc: 'URLs & text → downloadable QR image',      icon: P.qr,      shipped: true,  page: 'qr'     },
       { num: 30, title: 'URL Parser',            desc: 'Protocol, path, query, hash breakdown',    icon: P.link,    shipped: true,  page: 'urlparser' },
+      { num: 31, title: 'Timer & Stopwatch',     desc: 'Stopwatch with laps & countdown timer',    icon: P.clock,   shipped: true,  page: 'timer'     },
     ],
   },
 ]
@@ -246,7 +247,7 @@ export default function HomePage({ onLaunchEditor, onLaunchJson, onNavigate }: P
           </div>
           <a href="#tools"
             className="flex items-center justify-center gap-2 text-sm text-white/40 hover:text-white/70 transition-colors mt-2 cursor-pointer">
-            See all 30 tools
+            See all 31 tools
             <svg className="w-4 h-4 animate-bounce" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2}>
               <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
             </svg>
@@ -270,7 +271,7 @@ export default function HomePage({ onLaunchEditor, onLaunchJson, onNavigate }: P
 
       {/* Footer */}
       <footer className="text-center py-8 border-t border-white/8 text-white/25 text-xs">
-        DEV Magic Box &nbsp;·&nbsp; {shippedTotal} of 30 tools live &nbsp;·&nbsp; 2026
+        DEV Magic Box &nbsp;·&nbsp; {shippedTotal} of 31 tools live &nbsp;·&nbsp; 2026
       </footer>
     </div>
   )

@@ -74,6 +74,7 @@
 | 28 | **Lorem Ipsum / Dummy Data Generator** | ⬜ Planned | Placeholder text & structured mock data (names, emails, phones) |
 | 29 | **QR Code Generator** | ✅ Shipped | URLs, Wi-Fi credentials, plain text → downloadable QR image; PNG + SVG download; color presets |
 | 30 | **URL Parser / Breakdown** | ⬜ Planned | Protocol, subdomain, domain, port, path, query, hash |
+| 31 | **Timer & Stopwatch** | ✅ Shipped | Stopwatch with start/pause, lap splits (fastest/slowest highlighted); countdown timer with H:M:S input, presets (incl. 25-min Pomodoro), progress ring, end-of-timer alarm; Space/L/R shortcuts |
 
 ---
 
@@ -81,10 +82,10 @@
 
 | Status | Count |
 |--------|-------|
-| ✅ Shipped | 10 |
+| ✅ Shipped | 11 |
 | 🚧 In Progress | 0 |
 | ⬜ Planned | 20 |
-| **Total** | **30** |
+| **Total** | **31** |
 
 ---
 
